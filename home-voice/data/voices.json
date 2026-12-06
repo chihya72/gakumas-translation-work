@@ -31215,7 +31215,7 @@
     "acb": "audio\\acb\\sud_vo_system_hkne_home_cmmn-14.acb",
     "wav": "audio\\wav\\sud_vo_system_hkne_home_cmmn-14.wav",
     "ja": "私は影のもの。そう、影のものなのです。",
-    "zh": "我是影子般的存在。\n没错，我本就该是影子。",
+    "zh": "我只是影子。\n没错，我本就该是影子。",
     "wav_source": "vgmstream",
     "duration": 5.614708333333334,
     "sample_rate": 48000,
@@ -31227,7 +31227,7 @@
     "asr_review": [],
     "zh_origin": "manual_viewer",
     "reviewed": true,
-    "reviewed_at": "2026-11-24T18:47:40.607Z"
+    "reviewed_at": "2026-12-06T15:22:28.259Z"
   },
   {
     "voiceAssetId": "sud_vo_system_hkne_home_cmmn-15",
