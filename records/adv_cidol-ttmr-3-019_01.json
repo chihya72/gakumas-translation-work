@@ -18,8 +18,14 @@
     "timestamp": "2026-12-07T17:57:26Z"
   },
   "proofread": {
-    "revision": 0,
-    "draft_revision": 0
+    "revision": 1,
+    "draft_revision": 0,
+    "state": "完成",
+    "operator_qq": "1072536235",
+    "operator_github": "chihya72",
+    "display_id": "pm",
+    "display_source": "github",
+    "timestamp": "2026-12-07T18:33:12Z"
   },
   "artifacts": {
     "translation_csv": {
@@ -29,9 +35,17 @@
       "display_id": "pm",
       "display_source": "github",
       "timestamp": "2026-12-07T17:57:26Z"
+    },
+    "proofread_csv": {
+      "path": "proofread_csv/adv/cidol-ttmr-3-019/01.csv",
+      "operator_qq": "1072536235",
+      "operator_github": "chihya72",
+      "display_id": "pm",
+      "display_source": "github",
+      "timestamp": "2026-12-07T18:33:12Z"
     }
   },
   "github": {
-    "updated_at": "2026-12-07T17:57:26Z"
+    "updated_at": "2026-12-07T18:33:12Z"
   }
 }
