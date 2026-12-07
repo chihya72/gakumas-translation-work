@@ -11028,7 +11028,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-013_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-013_home_cmmn-01.wav",
     "ja": "最高潮の盛り上がりを私が見せてあげるわ！",
-    "zh": "最高潮的热烈气氛，就由我来展现给你看！",
+    "zh": "最高潮的热烈气氛，\n就由我来展现给你看！",
     "wav_source": "reused",
     "duration": 3.882875,
     "sample_rate": 48000,
@@ -11037,7 +11037,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-07T13:57:08.819Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-013_home_cmmn-02",

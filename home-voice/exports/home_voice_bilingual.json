@@ -3435,7 +3435,7 @@
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-013_home_cmmn-01",
     "speaker": "星南",
     "ja": "最高潮の盛り上がりを私が見せてあげるわ！",
-    "zh": "最高潮的热烈气氛，就由我来展现给你看！"
+    "zh": "最高潮的热烈气氛，\n就由我来展现给你看！"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-013_home_cmmn-02",
