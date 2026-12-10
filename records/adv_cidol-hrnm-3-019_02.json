@@ -18,13 +18,14 @@
     "timestamp": "2026-12-09T02:25:41Z"
   },
   "proofread": {
-    "revision": 0,
+    "revision": 1,
     "draft_revision": 0,
-    "state": "进行中",
+    "state": "完成",
     "operator_qq": "1009440971",
     "operator_github": "klsddd",
     "display_id": "mk2",
-    "timestamp": "2026-12-09T10:34:57Z"
+    "timestamp": "2026-12-10T12:40:12Z",
+    "display_source": "github"
   },
   "artifacts": {
     "translation_csv": {
@@ -34,9 +35,17 @@
       "display_id": "在下狗头",
       "display_source": "github",
       "timestamp": "2026-12-09T02:25:41Z"
+    },
+    "proofread_csv": {
+      "path": "proofread_csv/adv/cidol-hrnm-3-019/02.csv",
+      "operator_qq": "1009440971",
+      "operator_github": "klsddd",
+      "display_id": "mk2",
+      "display_source": "github",
+      "timestamp": "2026-12-10T12:40:12Z"
     }
   },
   "github": {
-    "updated_at": "2026-12-09T10:34:57Z"
+    "updated_at": "2026-12-10T12:40:12Z"
   }
 }
