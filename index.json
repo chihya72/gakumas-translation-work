@@ -32,6 +32,7 @@
   "adv_event_refine_introduction-01.txt": "./ai_csv/adv/event/refine/introduction-01.csv",
   "adv_event_refine_end-failure-01.txt": "./ai_csv/adv/event/refine/end-failure-01.csv",
   "adv_event_refine_setup-a.txt": "./ai_csv/adv/event/refine/setup-a.csv",
+  "adv_event_refine_setup-c.txt": "./ai_csv/adv/event/refine/setup-c.csv",
   "adv_event_refine_end-normal-01.txt": "./ai_csv/adv/event/refine/end-normal-01.csv",
   "adv_event_refine_setup-b.txt": "./ai_csv/adv/event/refine/setup-b.csv",
   "adv_event_refine_lesson-choice-a.txt": "./ai_csv/adv/event/refine/lesson-choice-a.csv",
