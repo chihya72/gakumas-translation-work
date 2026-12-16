@@ -11230,7 +11230,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-016_home_cmmn-02.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-016_home_cmmn-02.wav",
     "ja": "また、私の自慢話を聞いてちょうだいね、先輩",
-    "zh": "前辈，之后也要好好听我自夸哦。",
+    "zh": "那，再来听听我引以为傲的\n成果吧，前辈。",
     "wav_source": "reused",
     "duration": 4.5559375,
     "sample_rate": 48000,
@@ -11239,7 +11239,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-16T11:57:14.195Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-016_home_cmmn-03",
