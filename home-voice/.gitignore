@@ -8,3 +8,4 @@ node_modules/
 *.log
 *.tmp
 *.part
+/exports/voice_scan.*

@@ -21,6 +21,7 @@ Windows 本地主页语音处理仓库：收录 ACB、复用或转换 WAV、通�
 | 7 | 一键按 1→2→3→4→5 增量更新 |
 | 8 | 查看进度、失败和待复核条目 |
 | 9 | 检测环境、修改路径和批次、管理本地热词 |
+| 10 | 只扫描主表和 Octo 清单，生成语音覆盖与差异报告 |
 | 0 | 退出 |
 
 也可以运行 `python run.py --step 3`，或用 `python run.py --check` 只检查环境。菜单启动无需在当前 Python 中安装 Torch；第 3 步自动使用 `config.json` 中 OpenMOSS 的独立虚拟环境。
@@ -37,7 +38,7 @@ python -m pip install -r resource-requirements.txt
 
 `Character.yaml` 只用于将角色编号映射为日语名字，识别热词仍读取本项目的 `data\hotwords.json`。第 3、4 步仍需单独准备并配置 OpenMOSS 模型环境和翻译引擎。
 
-`source_mode: "octo"` 为默认来源，设为 `"local"` 可使用原有 `source_acb` 解包目录。`octo_version` 为起始版本，每次按 `+100` 探测 `octo_version_probes` 个后续候选并记住可用版本；`download_workers` 控制下载并发。启动菜单和查看进度不会请求网络，新增数量在第 1 步联网检查。每次读取完整清单、只下载未收录 ID；已有 ACB 和人工校对不覆盖。部分下载失败时先收录成功文件，下次第 1 步只补未收录 ID。
+`source_mode: "octo"` 为默认来源，设为 `"local"` 可使用原有 `source_acb` 解包目录。`octo_version` 为起始版本，每次按 `+100` 探测 `octo_version_probes` 个后续候选并记住可用版本；`download_workers` 控制下载并发。启动菜单和查看进度不会请求网络。第 1 步读取完整清单、只下载未收录的主页语音，已有 ACB 和人工校对不覆盖。部分下载失败时先收录成功文件，下次第 1 步只补未收录 ID。
 
 第 3 步自动启动专用识别子进程，结束后自动关闭并释放模型内存和显存，不启动 OpenMOSS 网页服务。每次启动的进程树归属独立 Windows Job Object，Ctrl+C 只停止本次任务及其子进程，已完成批次保留；不会查找或结束其他程序。
 
@@ -55,6 +56,18 @@ python -m pip install -r resource-requirements.txt
 & (Join-Path 'D:\GIT\gakumas-translation-work\home-voice' 'run.ps1') -Stage status
 & (Join-Path 'D:\GIT\gakumas-translation-work\home-voice' 'run.ps1') -Stage asr -Only @('sud_vo_system_amao_home_cmmn-03')
 ```
+
+## 只扫描语音更新
+
+安装 `resource-requirements.txt` 中的依赖后，在本目录运行 `python -B run.py --step 10`。这一步始终联网读取 Octo 清单，只读本地原始主表和 `data\voices.json`。它不会拉取仓库、下载音频、执行识别或翻译，也不会修改收录库、配置或正式字幕。第 7 步仍按原有主页收录流程运行。
+
+默认主表路径为 `..\..\gakumas-master-translation-pm\gakumasu-diff\orig`，可在 `config.json` 设置 `voice_master_dir`。独立入口 `voice_scan.py` 支持 `--master-dir` 和 `--output-dir`，传入已有目录。主表版本取自原始主表目录上一级的 `master-version.txt`。
+
+- `exports\voice_scan.md` 汇总场景覆盖量、未收录条目和同名文件大小。首批包括主页互动、卡牌主页、亲密度、名册详情、偶像剧情和偶像成就。按完整 ID 去重，跨场景的同一条语音只在覆盖表计一次。跳过 `sud_vo_adv_` 剧情资源。
+- `exports\voice_scan.csv` 可按场景、收录状态、同名 ACB 和来源筛选。变化项排在最前。清单匹配仅说明有同名 ACB，无法据此确认游戏是否已有字幕。原生文本候选和无法判断场景的语音另列。
+- `exports\voice_scan.json` 保存本次结果和差异。首次运行或没有上次报告时只统计现有缺口。保留此文件，下次在同一目录运行即可区分首次出现、场景复用、清单增减、对象标识或大小变化、校对状态变化等。清单版本号单独变化不会将语音标成新增。清单请求或主表解析失败时保留上次报告。
+
+自动扫描由主表仓库的 `.github\workflows\voice-scan.yml` 执行。先将本工具合入工作仓库的 `main`，再将工作流合入主表仓库的 `main`。工作流需要能读取工作仓库。每次主表同步成功后会运行一次，也可手动触发。结果在 Actions 摘要和 `voice-scan` 附件中，前次 JSON 由 Actions 缓存，与本地报告相互独立。缓存失效时按首次运行处理。
 
 ## 数据和依赖
 

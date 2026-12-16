@@ -20,6 +20,7 @@ MENU = """
 7. 一键增量更新（1 → 2 → 3 → 4 → 5）
 8. 查看进度、失败和待复核条目
 9. 设置路径、批次和本地热词表
+10. 扫描主表与 Octo 语音清单，生成差异报告（不下载音频）
 0. 退出
 """
 GROUP_NAMES = {"characters": "人名", "aliases": "昵称", "songs_and_titles": "歌曲和作品标题", "terms": "专有词"}
@@ -79,10 +80,13 @@ class MenuApp:
             self.show_progress(details=True)
         elif number == 9:
             self.settings()
+        elif number == 10:
+            from voice_scan import scan
+            scan(self.root)
 
     def show_progress(self, details=False):
         progress = self.job().progress()
-        new_count = '执行第 1 步联网检查' if progress['source_mode'] == 'octo' else str(len(progress['new_ids']))
+        new_count = '第 10 步只扫描，第 1 步收录主页语音' if progress['source_mode'] == 'octo' else str(len(progress['new_ids']))
         print(f"\n总数 {progress['total']} | 新增未收录 {new_count} | "
               f"待转换 {len(progress['missing_wav'])} | 待识别 {len(progress['pending_asr'])} | "
               f"待翻译 {len(progress['pending_translation'])} | "
@@ -264,8 +268,8 @@ class MenuApp:
                 text = input("请输入步骤编号：").strip()
                 if text == "0":
                     return
-                if text not in {str(index) for index in range(1, 10)}:
-                    print("请输入 0～9。")
+                if text not in {str(index) for index in range(1, 11)}:
+                    print("请输入 0～10。")
                     continue
                 self.step(int(text))
             except KeyboardInterrupt:
@@ -278,7 +282,7 @@ class MenuApp:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--step", type=int, choices=range(10), help="Run one menu step directly")
+    parser.add_argument("--step", type=int, choices=range(11), help="Run one menu step directly")
     parser.add_argument("--check", action="store_true", help="Check local dependencies without ASR or API requests")
     parser.add_argument("--root", type=Path, default=ROOT, help="Project data directory")
     arguments = parser.parse_args()
