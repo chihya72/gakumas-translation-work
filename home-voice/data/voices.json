@@ -11087,8 +11087,8 @@
     "speaker": "星南",
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-014_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-014_home_cmmn-01.wav",
-    "ja": "私の望む未来を信じて\n今はただ進みましょう！",
-    "zh": "相信我所期望的未来\n现在只需向前进吧！",
+    "ja": "私の望む未来を信じて、今はただ進みましょう！",
+    "zh": "相信我所期望的未来，\n此刻只管向前迈进！",
     "wav_source": "reused",
     "duration": 4.497416666666667,
     "sample_rate": 48000,
@@ -11097,7 +11097,10 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro"
+    "ja_origin": "manual_viewer",
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-16T05:45:02.130Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-014_home_cmmn-02",
