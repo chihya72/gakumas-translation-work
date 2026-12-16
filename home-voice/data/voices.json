@@ -11269,8 +11269,8 @@
     "speaker": "星南",
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-017_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-017_home_cmmn-01.wav",
-    "ja": "聞かせてあげるわ。私ならではのガラクタロードだわ。",
-    "zh": "让我唱给你听吧。这是唯有我才能演绎的荆棘之路。",
+    "ja": "聞かせてあげるわ。\n私ならではのガラクタロードだわ。",
+    "zh": "让我唱给你听吧。\n这是唯有我才能演绎的荆棘之路。",
     "wav_source": "reused",
     "duration": 4.704833333333333,
     "sample_rate": 48000,
@@ -11279,7 +11279,10 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro"
+    "ja_origin": "manual_viewer",
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-16T12:02:42.123Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-017_home_cmmn-02",
