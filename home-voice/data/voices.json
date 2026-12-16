@@ -11351,7 +11351,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-019_home_cmmn-02.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-019_home_cmmn-02.wav",
     "ja": "どうしましょう、先輩。恐れ多すぎて、震えてきたわ。",
-    "zh": "怎么办，前辈。太过惶恐，我都颤抖起来了。",
+    "zh": "怎么办啊，前辈……实在是惶恐，\n我都开始发抖了……",
     "wav_source": "reused",
     "duration": 5.3721041666666665,
     "sample_rate": 48000,
@@ -11360,7 +11360,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-16T12:08:28.440Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-019_home_cmmn-03",
