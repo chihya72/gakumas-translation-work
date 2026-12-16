@@ -11210,7 +11210,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-016_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-016_home_cmmn-01.wav",
     "ja": "さあ、ワンダーランドへ飛び込んでみましょうか。",
-    "zh": "来吧，试着跳入奇妙仙境吧。",
+    "zh": "来吧，一同纵身跃入奇妙仙境吧。",
     "wav_source": "reused",
     "duration": 3.9928125,
     "sample_rate": 48000,
@@ -11219,7 +11219,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-16T05:58:26.520Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-016_home_cmmn-02",
