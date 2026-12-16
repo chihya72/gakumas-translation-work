@@ -11190,7 +11190,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-015_home_cmmn-03.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-015_home_cmmn-03.wav",
     "ja": "最近、あなたの真似が上手くなってきたと思わない？",
-    "zh": "你不觉得我最近越来越擅长模仿你了吗？",
+    "zh": "你不觉得我最近，\n越来越擅长模仿你了吗？",
     "wav_source": "reused",
     "duration": 4.0854375,
     "sample_rate": 48000,
@@ -11199,7 +11199,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-16T05:56:10.262Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-016_home_cmmn-01",
