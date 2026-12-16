@@ -11068,7 +11068,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-013_home_cmmn-03.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-013_home_cmmn-03.wav",
     "ja": "ファンと一緒にステージを作るのが楽しみになる曲ね！",
-    "zh": "这是一首让人期待和粉丝们一起打造舞台的曲子呢！",
+    "zh": "能和粉丝一起打造舞台，\n这首曲子太令人期待了！",
     "wav_source": "reused",
     "duration": 3.7709166666666665,
     "sample_rate": 48000,
@@ -11077,9 +11077,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "reviewed": true,
-    "reviewed_at": "2026-12-16T05:36:10.302Z"
+    "reviewed_at": "2026-12-16T05:40:25.204Z",
+    "zh_origin": "manual_viewer"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-014_home_cmmn-01",
