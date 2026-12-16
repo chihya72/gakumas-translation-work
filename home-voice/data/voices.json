@@ -11129,7 +11129,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-014_home_cmmn-03.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-014_home_cmmn-03.wav",
     "ja": "ファンや後輩たち、そして私自身のための応援かね！",
-    "zh": "这是为了粉丝、后辈们，以及我自己的应援啊！",
+    "zh": "原来这是为了粉丝、后辈们，\n以及我自己的应援啊！",
     "wav_source": "reused",
     "duration": 5.2279375,
     "sample_rate": 48000,
@@ -11138,7 +11138,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-16T05:47:57.625Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-015_home_cmmn-01",
