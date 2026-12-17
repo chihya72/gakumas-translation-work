@@ -28220,7 +28220,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-29.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-29.wav",
     "ja": "今朝はさっきと走ってきたの？\n朝早くから私を誘う後輩なんて、貴重よね？",
-    "zh": "今天早上是跑着来的吗？\n一大早就来约我的后辈，还真是难得呢？",
+    "zh": "今早我和咲季去跑步了！一大早\n就约我跑步的后辈，很难得对吧？",
     "wav_source": "reused",
     "duration": 6.7853125,
     "sample_rate": 48000,
@@ -28229,10 +28229,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:37:01.041Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-30",
