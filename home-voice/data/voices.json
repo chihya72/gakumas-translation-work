@@ -28383,7 +28383,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-04.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-04.wav",
     "ja": "勉強にだって手を抜かない。生徒会長としてね。",
-    "zh": "哪怕是学习，我也不会敷衍。作为学生会长。",
+    "zh": "学习上也绝不松懈，\n毕竟我是学生会长。",
     "wav_source": "reused",
     "duration": 4.322604166666666,
     "sample_rate": 48000,
@@ -28392,10 +28392,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:46:59.707Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-05",
