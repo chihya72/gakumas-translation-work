@@ -28567,7 +28567,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-12.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-12.wav",
     "ja": "あなたが私にとってのサータさんかしら？",
-    "zh": "你对我来说，就是圣诞老人吗？",
+    "zh": "难道，你就是属于我的\n圣诞老人吗？",
     "wav_source": "reused",
     "duration": 3.3962291666666666,
     "sample_rate": 48000,
@@ -28576,10 +28576,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:54:03.260Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-13",
