@@ -60385,7 +60385,7 @@
     "acb": "audio\\acb\\sud_vo_system_dear_kcna_037-01.acb",
     "wav": "audio\\wav\\sud_vo_system_dear_kcna_037-01.wav",
     "ja": "ダメダメだった私は、先生が育ててくれましたのよ！",
-    "zh": "曾经一无是处的本人，是老师培养起来的哦！",
+    "zh": "曾经一无是处的我，\n是老师培养起来的哦！",
     "wav_source": "vgmstream",
     "duration": 5.2141875,
     "sample_rate": 48000,
@@ -60395,8 +60395,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T20:00:26.125Z"
   },
   {
     "voiceAssetId": "sud_vo_system_dear_kcna_037-02",
