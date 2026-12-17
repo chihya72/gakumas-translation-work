@@ -38318,7 +38318,9 @@
       "no_japanese_kana"
     ],
     "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "machine",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T11:44:13.745Z"
   },
   {
     "voiceAssetId": "sud_vo_general_part_shro_015",
