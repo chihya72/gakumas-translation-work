@@ -37953,7 +37953,7 @@
     "acb": "audio\\acb\\sud_vo_general_part_hski_019.acb",
     "wav": "audio\\wav\\sud_vo_general_part_hski_019.wav",
     "ja": "何？",
-    "zh": "什么？",
+    "zh": "怎么了？",
     "wav_source": "vgmstream",
     "duration": 0.72475,
     "sample_rate": 48000,
@@ -37965,8 +37965,9 @@
     "asr_review": [
       "no_japanese_kana"
     ],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T11:43:43.133Z"
   },
   {
     "voiceAssetId": "sud_vo_general_part_hume_038",
