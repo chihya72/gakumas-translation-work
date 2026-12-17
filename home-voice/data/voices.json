@@ -37566,7 +37566,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-hrnm-3-019_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-hrnm-3-019_home_cmmn-01.wav",
     "ja": "あ、あのね。私の地元で行きたいところとかある？",
-    "zh": "啊，那个呀。我老家那边，你有什么想去的地方吗？",
+    "zh": "那，那个……我老家那边，\n你有什么想去的地方吗？",
     "wav_source": "vgmstream",
     "duration": 6.024958333333333,
     "sample_rate": 48000,
@@ -37576,11 +37576,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine",
+    "zh_origin": "manual_viewer",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T20:05:45.013Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-hrnm-3-019_home_cmmn-02",
