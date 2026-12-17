@@ -38419,7 +38419,9 @@
       "no_japanese_kana"
     ],
     "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "machine",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T11:45:47.118Z"
   },
   {
     "voiceAssetId": "sud_vo_general_part_ssmk_022",
