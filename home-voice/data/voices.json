@@ -28243,7 +28243,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-30.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-30.wav",
     "ja": "今日は四時に起きて走ってきたわ。早起きすると一日を有効的に使えていいわね。",
-    "zh": "今天我四点就起来跑步了。早起能更有效地利用一天，真不错呢。",
+    "zh": "今天我四点就起来跑步了。早起\n能高效利用一整天，真不错呢。",
     "wav_source": "reused",
     "duration": 7.705916666666667,
     "sample_rate": 48000,
@@ -28252,10 +28252,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:38:40.198Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_touch-01",
