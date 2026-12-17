@@ -61425,7 +61425,7 @@
     "acb": "audio\\acb\\sud_vo_system_dear_shro_037-01.acb",
     "wav": "audio\\wav\\sud_vo_system_dear_shro_037-01.wav",
     "ja": "ずっと言いたかったこと、あなたに言えてよかった。",
-    "zh": "一直想说的话，能对你说出来真好。",
+    "zh": "一直想说的话，\n能对你说出来，真好。",
     "wav_source": "vgmstream",
     "duration": 5.3040625,
     "sample_rate": 48000,
@@ -61435,8 +61435,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:55:03.279Z"
   },
   {
     "voiceAssetId": "sud_vo_system_dear_shro_037-02",
