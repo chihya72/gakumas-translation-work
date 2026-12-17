@@ -28406,7 +28406,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-05.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-05.wav",
     "ja": "休んでいる暇はないわ。そうでしょ？",
-    "zh": "咱们没时间休息。你说是吧？",
+    "zh": "咱们没空休息。你说是吧？",
     "wav_source": "reused",
     "duration": 3.1957291666666667,
     "sample_rate": 48000,
@@ -28420,7 +28420,7 @@
     ],
     "zh_origin": "manual_viewer",
     "reviewed": true,
-    "reviewed_at": "2026-12-17T18:48:42.460Z"
+    "reviewed_at": "2026-12-17T18:49:41.283Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-06",
