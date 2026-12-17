@@ -61,7 +61,7 @@ def character_master_path(configuration: dict, root: Path = ROOT) -> Path:
 def load_octo_client(configuration: dict, root: Path = ROOT):
     path = octo_source_path(configuration, root)
     if not path.is_file():
-        raise FileNotFoundError(f"Octo 下载模块不存在：{path}；请在第 9 项设置 octo_client")
+        raise FileNotFoundError(f"Octo 下载模块不存在 {path}，请在环境设置中修改 octo_client")
     spec = importlib.util.spec_from_file_location("home_voice_octo_source", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -376,7 +376,7 @@ class Pipeline:
         event("collected", new=added, updated=updated, total=len(self.voices),
               waiting_audio=sum(bool(row.get("audio_missing")) for row in self.voices))
         if failures:
-            raise RuntimeError(f"{len(failures)} 个 ACB 下载失败；成功文件已收录，下次第 1 步只补缺失 ID")
+            raise RuntimeError(f"{len(failures)} 个 ACB 下载失败。成功文件已收录，下次收录只补缺失 ID。")
 
     def convert(self, only=None, limit=0):
         tool = self.root / "tools" / "vgmstream-win64" / "vgmstream-cli.exe"

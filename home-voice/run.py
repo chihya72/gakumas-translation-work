@@ -11,19 +11,23 @@ from pipeline import ROOT, Pipeline, character_master_path, load_hotwords, octo_
 from process_runner import run_child
 
 MENU = """
-1. 按主表收录五类气泡语音，补齐缺失 ACB（默认 Octo/CDN）
-2. 准备 WAV（优先复用，缺失时转换）
-3. OpenMOSS 日语识别（只处理缺失或失败项）
-4. 翻译全部未翻译文本
-5. 导出中文字幕和日中对照
-6. 校对与指定语音重跑
-7. 五类语音一键增量更新，含中文翻译（1 → 2 → 3 → 4 → 5）
-8. 查看进度、失败和待复核条目
-9. 设置路径、批次和本地热词表
-10. 扫描主表与 Octo 语音清单，生成差异报告（不下载音频）
-11. 五类语音更新到日语识别并导出，不翻译（1 → 2 → 3 → 5）
+1. 日常补译（同步线上总表和 ACB → 补识别 → 翻译 → 导出字幕）
+2. 本地完整更新（检查五类语音 → 下载 → 识别 → 翻译 → 导出字幕）
+3. 高级维护
+4. 环境设置
 0. 退出
 """
+TOOLS = {
+    "scan": "生成全量语音差异报告（不下载）",
+    "review": "收录新语音、识别日文并导出（不翻译）",
+    "collect": "只收录五类语音并补齐 ACB",
+    "convert": "只准备 WAV",
+    "asr": "只补日语识别",
+    "translate": "只翻译已有日文、缺少中文的条目",
+    "export": "只导出中文字幕和日中对照",
+    "corrections": "指定语音重跑、导入导出校对 CSV",
+    "status": "查看待处理和异常明细",
+}
 GROUP_NAMES = {"characters": "人名", "aliases": "昵称", "songs_and_titles": "歌曲和作品标题", "terms": "专有词"}
 
 
@@ -52,48 +56,96 @@ class MenuApp:
     def job(self):
         return Pipeline(self.root)
 
-    def stage(self, name, only=None, redo=False):
-        configuration = self.job().config
+    def stage(self, name, only=None, redo=False, pending_audio=False):
+        configuration = read_json(self.root / "config.json")
         python = (Path(configuration["moss_repo"]) / ".venv" / "Scripts" / "python.exe"
                   if name == "asr" else Path(sys.executable))
         if not python.is_file():
             raise FileNotFoundError(f"Python 不存在：{python}")
         arguments = [str(python), "-u", str(ROOT / "pipeline.py"), name, "--root", str(self.root)]
-        if only:
+        if pending_audio:
+            # Select in the child. Thousands of IDs exceed Windows' command line limit.
+            arguments.append("--pending-audio")
+        elif only:
             arguments.extend(["--only", *sorted(only)])
         if redo:
             arguments.append("--redo-asr")
         run_child(arguments, self.root, asr=name == "asr")
 
-    def step(self, number, only=None):
-        stages = {1: ["collect"], 2: ["convert"], 3: ["asr"],
-                  4: ["prepare", "translate"], 5: ["export"]}
-        if number in stages:
-            for stage in stages[number]:
-                self.stage(stage, only)
-        elif number == 6:
-            self.maintenance()
-        elif number in (7, 11):
-            for step in ((1, 2, 3, 4, 5) if number == 7 else (1, 2, 3, 5)):
-                print(f"\n执行第 {step} 步", flush=True)
-                self.step(step)
-        elif number == 8:
-            self.show_progress(details=True)
-        elif number == 9:
+    def sync_work(self):
+        print("正在同步工作仓库 origin/main 的语音总表和 ACB…", flush=True)
+        git = ["git", "-C", str(self.root.parent)]
+        branch = subprocess.run([*git, "branch", "--show-current"], check=True,
+                                capture_output=True, text=True).stdout.strip()
+        if branch != "main":
+            raise RuntimeError("当前工作仓库不在 main 分支，未执行同步或翻译。")
+        try:
+            subprocess.run([*git, "pull", "--ff-only", "--no-rebase", "--no-autostash", "origin", "main"],
+                           check=True)
+        except subprocess.CalledProcessError as error:
+            raise RuntimeError("工作仓库同步失败，未启动翻译。请检查上方 Git 信息和本地修改。") from error
+
+    def process_queue(self, translate=True):
+        job = self.job()
+        pending, recognize = job.pending_audio()
+        print(f"有音源且缺中文 {len(pending)} 条，其中需补识别 {len(recognize)} 条。", flush=True)
+        if recognize:
+            self.stage("convert", pending_audio=True)
+            self.stage("asr", pending_audio=True)
+        if translate and pending:
+            self.translate_queue(pending_audio=True)
+        self.stage("export")
+
+    def translate_queue(self, only=None, pending_audio=False):
+        self.stage("prepare", only=only, pending_audio=pending_audio)
+        if read_json(self.root / "translation" / "batches.json", []):
+            self.stage("translate")
+
+    def step(self, number):
+        if number == 1:
+            self.sync_work()
+            self.process_queue()
+        elif number == 2:
+            self.stage("collect")
+            self.process_queue()
+        elif number == 3:
+            actions = list(TOOLS)
+            print("\n==== 高级维护 ====")
+            for index, action in enumerate(actions, 1):
+                print(f"{index}. {TOOLS[action]}")
+            choice = input("0. 返回\n选择：").strip()
+            if choice in ("", "0"):
+                return
+            if not choice.isdecimal() or not 1 <= int(choice) <= len(actions):
+                raise ValueError("无效的维护选项")
+            self.tool(actions[int(choice) - 1])
+        elif number == 4:
             self.settings()
-        elif number == 10:
+
+    def tool(self, name):
+        if name == "scan":
             from voice_scan import scan
             scan(self.root)
+        elif name == "review":
+            self.stage("collect")
+            self.process_queue(translate=False)
+        elif name == "corrections":
+            self.maintenance()
+        elif name == "status":
+            self.show_progress(details=True)
+        elif name == "translate":
+            self.translate_queue()
+        else:
+            self.stage(name)
 
     def show_progress(self, details=False):
         progress = self.job().progress()
-        new_count = '第 10 步只扫描，第 1 步收录五类气泡语音' if progress['source_mode'] == 'octo' else str(len(progress['new_ids']))
-        print(f"\n总数 {progress['total']} | 新增未收录 {new_count} | "
+        print(f"\n本地共 {progress['total']} 条 | "
               f"待音源 {len(progress['missing_acb'])} | 待转换 {len(progress['missing_wav'])} | 待识别 {len(progress['pending_asr'])} | "
               f"待翻译 {len(progress['pending_translation'])} | "
               f"识别失败 {len(progress['asr_errors'])} | 待复核 {len(progress['review'])}")
         if not progress["source_available"]:
-            print("ACB 源目录不可用，可在第 9 项修改路径。")
+            print("ACB 源目录不可用，可在环境设置中修改路径。")
         if details:
             labels = {"new_ids": "新增 ID", "missing_acb": "缺失 ACB", "missing_wav": "缺失 WAV",
                       "pending_asr": "待识别", "pending_translation": "待翻译",
@@ -131,7 +183,7 @@ class MenuApp:
                 self.stage("asr", only, redo=True)
             else:
                 self.job().clear_translations(only)
-                self.step(4, only)
+                self.translate_queue(only=only)
         elif choice == "3":
             job = self.job()
             job.refresh_asr()
@@ -144,7 +196,7 @@ class MenuApp:
             if not path.is_absolute():
                 path = self.root / path
             self.job().import_corrections(path)
-            print("导入完成；原文改变且译文未改的条目已清空旧中文，可执行第 4 步补齐，再执行第 5 步导出。")
+            print("导入完成。原文改变且译文未改的条目已清空旧中文，可在高级维护中补译并导出。")
         elif choice != "0":
             raise ValueError("无效的维护选项")
 
@@ -205,7 +257,7 @@ class MenuApp:
         if config.get("source_mode", "local") == "octo":
             paths.pop("ACB 源目录")
             paths["Octo 下载模块"] = octo_source_path(config, self.root)
-            print("第 1 步来源：游戏 Octo/CDN，目标为本项目 audio\\acb。")
+            print("本地完整更新从游戏 Octo/CDN 收录到本项目 audio\\acb。")
         for label, path in paths.items():
             print(f"{'可用' if path.exists() else '缺失'} | {label}：{path}")
         print(f"Node.js：{shutil.which('node') or '未找到'}")
@@ -269,8 +321,8 @@ class MenuApp:
                 text = input("请输入步骤编号：").strip()
                 if text == "0":
                     return
-                if text not in {str(index) for index in range(1, 12)}:
-                    print("请输入 0～11。")
+                if text not in {"1", "2", "3", "4"}:
+                    print("请输入 0～4。")
                     continue
                 self.step(int(text))
             except KeyboardInterrupt:
@@ -283,13 +335,17 @@ class MenuApp:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--step", type=int, choices=range(12), help="Run one menu step directly")
-    parser.add_argument("--check", action="store_true", help="Check local dependencies without ASR or API requests")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--step", type=int, choices=range(5), help="1 同步补译，2 本地完整更新，3 高级维护，4 环境设置")
+    action.add_argument("--tool", choices=TOOLS, help="按名称运行高级维护工具")
+    action.add_argument("--check", action="store_true", help="Check local dependencies without ASR or API requests")
     parser.add_argument("--root", type=Path, default=ROOT, help="Project data directory")
     arguments = parser.parse_args()
     app = MenuApp(arguments.root)
     if arguments.check:
         app.check_environment()
+    elif arguments.tool:
+        app.tool(arguments.tool)
     elif arguments.step is None:
         app.interactive()
     elif arguments.step:

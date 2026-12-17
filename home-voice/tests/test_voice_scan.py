@@ -40,15 +40,53 @@ class VoiceScanTests(unittest.TestCase):
         self.assertEqual(scanner.bubble_scenes({"scenes": ["名册详情", "偶像剧情", "偶像成就", "工作", "竞技场",
                                                            "培育周次", "培育行动切换", "公开课", "摄影"]}), [])
 
-    def test_one_click_workflows_keep_translation_optional(self):
+    def test_daily_sync_precedes_selection_and_never_collects(self):
         app = run.MenuApp()
-        with patch.object(app, "stage") as stage:
-            app.step(11)
+        with patch.object(app, "sync_work") as sync, patch.object(app, "job") as job, \
+             patch.object(app, "stage") as stage, patch.object(run, "read_json", return_value=["batch.csv"]):
+            def queue():
+                sync.assert_called_once()
+                return {"new", "asr_done"}, {"new"}
+            job.return_value.pending_audio.side_effect = queue
+            app.step(1)
+            self.assertEqual([c.args[0] for c in stage.call_args_list],
+                             ["convert", "asr", "prepare", "translate", "export"])
+            self.assertTrue(all(c.kwargs.get("pending_audio") for c in stage.call_args_list[:3]))
+
+    def test_no_recognition_or_api_when_already_done(self):
+        app = run.MenuApp()
+        with patch.object(app, "sync_work"), patch.object(app, "job") as job, \
+             patch.object(app, "stage") as stage, patch.object(run, "read_json", return_value=["batch.csv"]):
+            job.return_value.pending_audio.return_value = ({"ready"}, set())
+            app.step(1)
+            self.assertEqual([c.args[0] for c in stage.call_args_list], ["prepare", "translate", "export"])
+            stage.reset_mock()
+            job.return_value.pending_audio.return_value = (set(), set())
+            app.step(1)
+            stage.assert_called_once_with("export")
+
+    def test_failed_sync_never_starts_local_full_update_or_translation(self):
+        app = run.MenuApp()
+        with patch.object(run.subprocess, "run") as git, patch.object(app, "stage") as stage:
+            git.side_effect = [run.subprocess.CompletedProcess([], 0, "main\n"),
+                               run.subprocess.CalledProcessError(1, "git")]
+            with self.assertRaisesRegex(RuntimeError, "同步失败"):
+                app.step(1)
+            self.assertIn("--ff-only", git.call_args.args[0])
+            stage.assert_not_called()
+
+    def test_full_update_and_review_tool(self):
+        app = run.MenuApp()
+        with patch.object(app, "sync_work") as sync, patch.object(app, "job") as job, \
+             patch.object(app, "stage") as stage, patch.object(run, "read_json", return_value=["batch.csv"]):
+            job.return_value.pending_audio.return_value = ({"new"}, {"new"})
+            app.tool("review")
             self.assertEqual([c.args[0] for c in stage.call_args_list], ["collect", "convert", "asr", "export"])
             stage.reset_mock()
-            app.step(7)
+            app.step(2)
             self.assertEqual([c.args[0] for c in stage.call_args_list],
                              ["collect", "convert", "asr", "prepare", "translate", "export"])
+            sync.assert_not_called()
 
     def test_references_resolve_groups_deduplicate_and_keep_unknowns(self):
         files = {
@@ -118,7 +156,7 @@ class VoiceScanTests(unittest.TestCase):
     def test_menu_scan_does_not_start_pipeline(self):
         with patch.object(run, "Pipeline") as pipeline, patch.object(run, "run_child") as child, \
              patch.object(scanner, "scan") as scan:
-            run.MenuApp().step(10)
+            run.MenuApp().tool("scan")
             scan.assert_called_once_with(scanner.ROOT)
             pipeline.assert_not_called()
             child.assert_not_called()

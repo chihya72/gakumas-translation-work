@@ -7,6 +7,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -57,12 +58,42 @@ def check_asr():
     sample = next(row for row in Pipeline(ROOT).voices if row["voiceAssetId"] == sample_id)
     with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
         temporary = Path(directory)
+        original = dict(sample, voiceAssetId="existing", ja="原文", zh="已有译文", reviewed=True)
+        sample = {key: sample[key] for key in ("voiceAssetId", "speaker", "characterCode", "acb", "wav", "scenes")}
+        sample.update(ja="", zh="")
+        waiting = dict(sample, voiceAssetId="waiting", acb="audio\\acb\\waiting.acb", audio_missing=True)
+        write_json(temporary / "data" / "voices.json", [original, sample, waiting])
+        (temporary / "audio" / "acb").mkdir(parents=True)
+        (temporary / "audio" / "wav").mkdir()
+        (temporary / "translation" / "input").mkdir(parents=True)
+        shutil.copyfile(ROOT / sample["acb"], temporary / sample["acb"])
+        config["reuse_wav"] = str(temporary / "unused")
         write_json(temporary / "config.json", config)
-        sample = dict(sample, wav=str(ROOT / sample["wav"]), ja="", zh="", ja_origin="", asr_error="")
-        write_json(temporary / "data" / "voices.json", [sample])
+        # Use the installed decoder and real model, but never contact Git or a paid API.
+        app = MenuApp(temporary)
+        run_stage = app.stage
+
+        def stage(name, *args, **kwargs):
+            if name == "translate":
+                job = Pipeline(temporary)
+                assert job.voices[1]["ja"]
+                job.voices[1]["zh"] = "测试译文"
+                job.save()
+                return
+            run_stage(name, *args, **kwargs)
+
+        (temporary / "tools" / "vgmstream-win64").mkdir(parents=True)
+        for file in (ROOT / "tools" / "vgmstream-win64").iterdir():
+            if file.suffix in (".exe", ".dll"):
+                shutil.copyfile(file, temporary / "tools" / "vgmstream-win64" / file.name)
         shutil.copyfile(ROOT / "data" / "hotwords.json", temporary / "data" / "hotwords.json")
-        MenuApp(temporary).step(3)
-        result = Pipeline(temporary).voices[0]
+        with patch.object(app, "sync_work"), patch.object(app, "stage", side_effect=stage) as calls:
+            app.step(1)
+        assert [c.args[0] for c in calls.call_args_list] == ["convert", "asr", "prepare", "translate", "export"]
+        result = Pipeline(temporary).voices[1]
+        assert result["wav_source"] == "vgmstream"
+        assert read_json(temporary / "exports" / "home_voice_subtitles.json")["subtitles"] == [
+            {"voiceAssetId": "existing", "text": "已有译文"}, {"voiceAssetId": sample_id, "text": "测试译文"}]
         assert result["ja"] and not result.get("asr_error")
         assert not (temporary / "data" / "name_dictionary.json").exists()
         actual = read_json(temporary / "data" / "asr_hotwords.json")

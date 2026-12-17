@@ -31,7 +31,7 @@ function persistProgress(catalogFile, current) {
   const latest = JSON.parse(fs.readFileSync(catalogFile, 'utf8'));
   for (const row of latest) {
     const translated = update.get(row.voiceAssetId);
-    if (translated && !row.zh && row.ja === translated.ja) {
+    if (translated && !row.zh?.trim() && row.ja === translated.ja) {
       row.zh = translated.zh;
       row.translation_model = translated.translation_model;
       row.zh_origin = 'machine';
@@ -63,7 +63,7 @@ async function main() {
     const input = fs.readFileSync(path.join(root, 'translation', 'input', filename), 'utf8');
     const info = extractInfoFromCsvText(input);
     const byId = new Map(batchCatalog.map(row => [row.voiceAssetId, row]));
-    const pending = info.data.filter(row => byId.has(row.id) && !byId.get(row.id).zh);
+    const pending = info.data.filter(row => byId.has(row.id) && !byId.get(row.id).zh?.trim());
     if (!pending.length) return;
     for (const row of pending) {
       if (row.text !== byId.get(row.id).ja.replaceAll('\n', '\\n')) {
