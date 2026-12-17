@@ -28613,7 +28613,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-14.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-14.wav",
     "ja": "出会いと別れの季節。\n私はあなたに出会ったわ。",
-    "zh": "相遇与离别的季节。\n我遇见了你。",
+    "zh": "邂逅与别离的季节。\n我，遇见了你。",
     "wav_source": "reused",
     "duration": 5.9556458333333335,
     "sample_rate": 48000,
@@ -28622,10 +28622,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:55:46.806Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-15",
