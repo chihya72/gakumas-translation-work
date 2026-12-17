@@ -47096,7 +47096,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-hmsz-3-022_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-hmsz-3-022_home_cmmn-01.wav",
     "ja": "さあ、目を閉じて一緒にまどろみましょう。",
-    "zh": "来吧，闭上眼睛一起打个盹吧。",
+    "zh": "来吧，闭上眼睛，一起打个盹吧。",
     "wav_source": "vgmstream",
     "duration": 5.3455,
     "sample_rate": 48000,
@@ -47106,8 +47106,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T20:08:25.339Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-hmsz-3-022_home_cmmn-02",
