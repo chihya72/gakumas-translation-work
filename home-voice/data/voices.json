@@ -61061,7 +61061,9 @@
       "no_japanese_kana"
     ],
     "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "machine",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T11:46:47.813Z"
   },
   {
     "voiceAssetId": "sud_vo_system_dear_shro_025-01",
