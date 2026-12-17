@@ -28290,7 +28290,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_touch-02.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_touch-02.wav",
     "ja": "こ、これは必要なことなの？",
-    "zh": "这、这是有必要的吗？",
+    "zh": "这、这真的……有必要吗？",
     "wav_source": "reused",
     "duration": 3.656604166666667,
     "sample_rate": 48000,
@@ -28299,11 +28299,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:43:17.423Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-01",
