@@ -35688,7 +35688,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-021_home_cmmn-03.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-021_home_cmmn-03.wav",
     "ja": "私がライオンさん。自信があったのに。",
-    "zh": "我才是狮子先生。明明我很有自信的。",
+    "zh": "我是狮子小姐……吗……\n我明明那么有自信的……",
     "wav_source": "vgmstream",
     "duration": 5.088895833333333,
     "sample_rate": 48000,
@@ -35698,11 +35698,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine",
+    "zh_origin": "manual_viewer",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:45:50.878Z"
   },
   {
     "voiceAssetId": "sud_vo_system_atbm_home_cmmn-26",
