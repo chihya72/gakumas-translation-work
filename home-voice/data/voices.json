@@ -37881,7 +37881,7 @@
     "acb": "audio\\acb\\sud_vo_general_part_hrnm_025.acb",
     "wav": "audio\\wav\\sud_vo_general_part_hrnm_025.wav",
     "ja": "（笑）",
-    "zh": "（笑）",
+    "zh": "（笑声）",
     "wav_source": "vgmstream",
     "duration": 1.242375,
     "sample_rate": 48000,
@@ -37893,8 +37893,9 @@
     "asr_review": [
       "no_japanese_kana"
     ],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T11:58:34.658Z"
   },
   {
     "voiceAssetId": "sud_vo_general_part_hski_001",
