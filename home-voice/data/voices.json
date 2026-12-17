@@ -38333,7 +38333,7 @@
     "acb": "audio\\acb\\sud_vo_general_part_shro_015.acb",
     "wav": "audio\\wav\\sud_vo_general_part_shro_015.wav",
     "ja": "何？",
-    "zh": "什么？",
+    "zh": "怎么了？",
     "wav_source": "vgmstream",
     "duration": 0.64125,
     "sample_rate": 48000,
@@ -38345,8 +38345,9 @@
     "asr_review": [
       "no_japanese_kana"
     ],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T11:44:55.282Z"
   },
   {
     "voiceAssetId": "sud_vo_general_part_shro_049",
