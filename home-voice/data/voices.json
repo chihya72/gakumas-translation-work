@@ -28659,7 +28659,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-16.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-16.wav",
     "ja": "たまにはお花見でもする？ことねも誘って！",
-    "zh": "偶尔也去赏个花吧？把琴音也叫上！",
+    "zh": "偶尔也去赏个花吧？\n把琴音也叫上！",
     "wav_source": "reused",
     "duration": 3.557,
     "sample_rate": 48000,
@@ -28668,10 +28668,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:56:40.420Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-17",
