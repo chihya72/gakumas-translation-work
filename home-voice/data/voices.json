@@ -28151,7 +28151,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-26.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-26.wav",
     "ja": "次の夢を叶えて、また一緒に泣きましょう。約束よ。",
-    "zh": "实现下一个梦想后，我们再一起哭吧。这是约定哦。",
+    "zh": "等下一个梦想成真之时，我们就\n再一次一起落泪吧。说好了哟。",
     "wav_source": "reused",
     "duration": 6.132020833333334,
     "sample_rate": 48000,
@@ -28160,10 +28160,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:31:57.191Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-27",
