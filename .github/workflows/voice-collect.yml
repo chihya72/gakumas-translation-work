@@ -1,0 +1,65 @@
+name: Collect bubble voices
+
+on:
+  schedule:
+    # China time 04:47, 10:47, 16:47 and 22:47. Master sync is scheduled at :10.
+    - cron: '47 2,8,14,20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: home-voice
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Collect the five scenes without ASR or translation
+        run: |
+          $root = Join-Path $env:GITHUB_WORKSPACE 'home-voice'
+          [string[]]$install = @('-m', 'pip', 'install', '-r', (Join-Path $root 'resource-requirements.txt'))
+          & python @install
+          if ($LASTEXITCODE -ne 0) { throw 'Installing collection dependencies failed' }
+          [string[]]$collect = @('-B', '-u', (Join-Path $root 'pipeline.py'), 'collect')
+          & python @collect | Tee-Object -Variable events
+          if ($LASTEXITCODE -ne 0) { throw 'Voice collection failed' }
+          $summary = $events | Where-Object { $_ -match '"event"\s*:\s*"collected"' } | Select-Object -Last 1 | ConvertFrom-Json
+          "五类语音共 $($summary.total) 条，新增 $($summary.new) 条，更新 $($summary.updated) 条，待音源 $($summary.waiting_audio) 条。" |
+            Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+      - name: Publish new audio and the catalog together
+        run: |
+          function Invoke-VoiceGit([string[]]$Arguments) {
+            & git @Arguments
+            if ($LASTEXITCODE -ne 0) { throw "Git $($Arguments[0]) failed" }
+          }
+          Invoke-VoiceGit @('add', '--', 'home-voice/data/voices.json', 'home-voice/audio/acb/*.acb', 'home-voice/config.json')
+          $changes = Invoke-VoiceGit @('diff', '--cached', '--name-only')
+          if (-not $changes) {
+            '没有新资源或场景变化，无需提交。' | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+            return
+          }
+          Invoke-VoiceGit @('config', 'user.name', 'github-actions[bot]')
+          Invoke-VoiceGit @('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
+          Invoke-VoiceGit @('commit', '--quiet', '-m', '自动收录五类气泡语音及新增 ACB')
+          # Never force-push over a reviewer. A later run recomputes from the latest main.
+          Invoke-VoiceGit @('push', 'origin', 'HEAD:main')
+          '[查看待识别语音](https://chihya72.github.io/gakumas-viewer/home-voice?status=asr)' |
+            Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
