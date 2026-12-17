@@ -35664,7 +35664,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-021_home_cmmn-02.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-021_home_cmmn-02.wav",
     "ja": "あなたも私の獲物だということを忘れないでちょうだいね。",
-    "zh": "可别忘了，你也是我的猎物。",
+    "zh": "可别忘了哦，你也是我的猎物。",
     "wav_source": "vgmstream",
     "duration": 4.756729166666666,
     "sample_rate": 48000,
@@ -35674,11 +35674,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine",
+    "zh_origin": "manual_viewer",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:44:42.631Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-021_home_cmmn-03",
