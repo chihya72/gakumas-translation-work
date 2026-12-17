@@ -3572,8 +3572,8 @@
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-022_home_cmmn-03",
     "speaker": "星南",
-    "ja": "あなたに話があるのだけれど\n耳打ちしてもいいかしら？",
-    "zh": "我有话想对你说，不过\n可以凑到你耳边说吗？"
+    "ja": "あなたに話があるのだけれど、\n耳打ちしてもいいかしら？",
+    "zh": "我有话想对你说，\n可以凑到你耳边说吗？"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-kcna-3-000_home_cmmn-01",
