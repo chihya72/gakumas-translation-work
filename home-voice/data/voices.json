@@ -28073,7 +28073,9 @@
     "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:46:11.477Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-23",
