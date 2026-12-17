@@ -37680,7 +37680,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-ttmr-3-019_home_cmmn-03.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-ttmr-3-019_home_cmmn-03.wav",
     "ja": "今日も出ちゃってるかな。スーパースターのオーラ。",
-    "zh": "今天也流露出来了吧，超级明星的气场。",
+    "zh": "今天是不是又展露出来啦……\n巨星的气场。",
     "wav_source": "vgmstream",
     "duration": 4.875166666666667,
     "sample_rate": 48000,
@@ -37690,11 +37690,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine",
+    "zh_origin": "manual_viewer",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:52:31.109Z"
   },
   {
     "voiceAssetId": "sud_vo_general_part_amao_001",
