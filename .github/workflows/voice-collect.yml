@@ -29,6 +29,14 @@ jobs:
         with:
           ref: main
           sparse-checkout: home-voice
+      - name: Read the latest game master from main
+        uses: actions/checkout@v7
+        with:
+          repository: chihya72/gakumas-master-translation-pm
+          ref: main
+          path: master-data
+          persist-credentials: false
+          sparse-checkout: gakumasu-diff/orig
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -38,7 +46,8 @@ jobs:
           [string[]]$install = @('-m', 'pip', 'install', '-r', (Join-Path $root 'resource-requirements.txt'))
           & python @install
           if ($LASTEXITCODE -ne 0) { throw 'Installing collection dependencies failed' }
-          [string[]]$collect = @('-B', '-u', (Join-Path $root 'pipeline.py'), 'collect')
+          $master = Join-Path $env:GITHUB_WORKSPACE 'master-data\gakumasu-diff\orig'
+          [string[]]$collect = @('-B', '-u', (Join-Path $root 'pipeline.py'), 'collect', '--master-dir', $master)
           & python @collect | Tee-Object -Variable events
           if ($LASTEXITCODE -ne 0) { throw 'Voice collection failed' }
           $summary = $events | Where-Object { $_ -match '"event"\s*:\s*"collected"' } | Select-Object -Last 1 | ConvertFrom-Json

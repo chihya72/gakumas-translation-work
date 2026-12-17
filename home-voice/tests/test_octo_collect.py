@@ -38,7 +38,7 @@ class CollectTests(unittest.TestCase):
         job.save = MagicMock()
         return job
 
-    def collect(self, job, files, failures):
+    def collect(self, job, files, failures, master_dir=None):
         client = MagicMock()
         client.manifest.return_value = {'version': 205100, 'revision': 7, 'resources': [
             {'name': name + '.acb'} for name in [self.existing_id, self.new_id, self.failed_id, 'sud_vo_amao_battle']]}
@@ -46,8 +46,34 @@ class CollectTests(unittest.TestCase):
         with patch.object(pipeline, 'load_octo_client', return_value=client), patch.object(pipeline, 'write_json'), \
              patch.object(pipeline, 'character_names', return_value={'amao': '麻央'}), \
              patch.object(Path, 'exists', return_value=True), patch.object(Path, 'is_file', return_value=True):
-            job.collect()
+            job.collect(master_dir=master_dir)
         return client
+
+    def test_ci_uses_checked_out_master_without_overwriting_desktop_paths(self):
+        job = self.job()
+        job.config.update(voice_master_dir="local", voice_master_repo="owner/repo")
+        master = Path("master-data") / "gakumasu-diff" / "orig"
+        with patch("voice_scan.read_master", return_value=({self.new_id: {"scenes": ["培育日程"]}}, 1, {})) as read, \
+             patch("requests.Session") as api:
+            client = self.collect(job, [self.new_id], [], master_dir=master)
+        api.assert_not_called()
+        read.assert_called_once_with(job.root / master, None)
+        self.assertEqual(job.config["voice_master_dir"], "local")
+        self.assertEqual(job.config["voice_master_repo"], "owner/repo")
+        self.assertEqual([item["name"] for item in client.download.call_args.args[0]], [self.new_id + ".acb"])
+        self.assertEqual(job.voices[-1]["scenes"], ["schedule"])
+        self.assertFalse(job.voices[-1]["zh"])
+
+    def test_local_queue_uses_available_audio_without_overwriting_translations(self):
+        job = self.job()
+        def entry(cue, **fields):
+            return dict(voiceAssetId=cue, acb=cue + ".acb", **fields)
+        job.voices = [entry("fresh"), entry("ready", ja="声"), entry("retry", ja="声", asr_error="error"),
+                      entry("approved", reviewed=True), entry("human", zh="译文"), entry("ai", zh="机翻"),
+                      entry("missing", audio_missing=True), entry("deleted", ja="声")]
+        with patch.object(Path, "is_file", lambda path: path.name != "deleted.acb"):
+            self.assertEqual(job.pending_audio(), ({"fresh", "ready", "retry"}, {"fresh", "retry"}))
+        self.assertEqual(job.selected(set()), [])
 
     def test_only_new_home_ids_are_downloaded_and_manual_rows_are_preserved(self):
         job = self.job()

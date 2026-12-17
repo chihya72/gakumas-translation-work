@@ -271,12 +271,29 @@ class Pipeline:
         self.loaded_rows = {row["voiceAssetId"]: copy.deepcopy(row) for row in self.voices}
 
     def selected(self, only=None, limit=0):
-        rows = [row for row in self.voices if not only or row["voiceAssetId"] in only]
+        rows = [row for row in self.voices if only is None or row["voiceAssetId"] in only]
         return rows[:limit] if limit else rows
 
-    def collect(self):
+    def pending_audio(self):
+        """Return untranslated, playable IDs and the subset that still needs ASR."""
+        pending, recognize = set(), set()
+        for row in self.voices:
+            if row.get("audio_missing") or row.get("zh", "").strip() or row.get("reviewed"):
+                continue
+            if not (self.root / row["acb"]).is_file():
+                continue
+            cue = row["voiceAssetId"]
+            pending.add(cue)
+            if not row.get("ja", "").strip() or row.get("asr_error"):
+                recognize.add(cue)
+        return pending, recognize
+
+    def collect(self, master_dir=None):
         names = character_names(character_master_path(self.config, self.root))
-        targets = collection_targets(self.config, self.root, names)
+        # The runner already checked out a consistent master. Never save its path in config.json.
+        settings = self.config if master_dir is None else dict(self.config, voice_master_dir=master_dir,
+                                                                voice_master_repo=None)
+        targets = collection_targets(settings, self.root, names)
         indexed = {row["voiceAssetId"]: row for row in self.voices}
         if len(indexed) != len(self.voices):
             raise ValueError("Duplicate voiceAssetId in catalog")
@@ -421,7 +438,7 @@ class Pipeline:
     def asr(self, only=None, limit=0, redo=False):
         self.refresh_asr()
         pending = [row for row in self.selected(only) if not row.get("audio_missing") and
-                   (redo or (not row.get("reviewed") and (not row.get("ja") or row.get("asr_error"))))]
+                   (redo or (not row.get("reviewed") and (not row.get("ja", "").strip() or row.get("asr_error"))))]
         pending.sort(key=lambda row: (audio_info(self.root / row["wav"])["duration"], row["voiceAssetId"]))
         if limit:
             pending = pending[:limit]
@@ -612,7 +629,7 @@ class Pipeline:
         self.refresh_asr()
         groups = {}
         for row in self.selected(only, limit):
-            if row.get("ja") and not row.get("zh"):
+            if row.get("ja", "").strip() and not row.get("zh", "").strip():
                 groups.setdefault(row["characterCode"] or "unknown", []).append(row)
         batches = []
         size = self.config["translation_batch_size"]
@@ -750,7 +767,10 @@ class Pipeline:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["run", "collect", "convert", "asr", "prepare", "translate", "export", "status"])
-    parser.add_argument("--only", nargs="+")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--only", nargs="+")
+    scope.add_argument("--pending-audio", action="store_true", help="Use the local untranslated ACB queue")
+    parser.add_argument("--master-dir", type=Path, help="Use an existing game master checkout for collection")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--redo-asr", action="store_true", help="Explicitly regenerate selected ASR, preserving old raw records")
     parser.add_argument("--root", type=Path, default=ROOT, help="Project data directory")
@@ -759,10 +779,16 @@ def main():
     stages = ["collect", "convert", "asr", "prepare", "translate", "export", "status"] if args.stage == "run" else [args.stage]
     for stage in stages:
         function = getattr(pipeline, stage)
-        if stage == "asr":
-            function(set(args.only) if args.only else None, args.limit, args.redo_asr)
+        only = set(args.only) if args.only else None
+        if args.pending_audio and stage in ("convert", "asr", "prepare"):
+            pending, recognize = pipeline.pending_audio()
+            only = pending - recognize if stage == "prepare" else recognize
+        if stage == "collect":
+            function(master_dir=args.master_dir)
+        elif stage == "asr":
+            function(only, args.limit, args.redo_asr)
         elif stage in {"convert", "prepare"}:
-            function(set(args.only) if args.only else None, args.limit)
+            function(only, args.limit)
         else:
             function()
 
