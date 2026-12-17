@@ -27774,7 +27774,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-10.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-10.wav",
     "ja": "アイドルの実力や才能をこの目に映す。あなたにできるかしら？",
-    "zh": "把偶像的实力与才能映入这双眼。你能做到吗？",
+    "zh": "能将偶像的实力与才能显示在\n视野之中。你做得到吗？",
     "wav_source": "reused",
     "duration": 5.6959583333333335,
     "sample_rate": 48000,
@@ -27783,11 +27783,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:09:35.266Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-11",
