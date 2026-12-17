@@ -28636,7 +28636,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-15.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-15.wav",
     "ja": "今年も将来有望なアイドルたちに会えるわね",
-    "zh": "今年也能见到许多前途无量的偶像呢。",
+    "zh": "今年也能见到许多\n前途无量的偶像呢。",
     "wav_source": "reused",
     "duration": 3.6229791666666666,
     "sample_rate": 48000,
@@ -28645,10 +28645,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:56:10.864Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-16",
