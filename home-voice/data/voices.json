@@ -27991,7 +27991,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-19.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-19.wav",
     "ja": "また、とんでもないことを言い出すのかしら？",
-    "zh": "又要说什么不得了的话了吗？",
+    "zh": "难道又要说什么不得了的话了吗？",
     "wav_source": "reused",
     "duration": 3.4763125,
     "sample_rate": 48000,
@@ -28000,11 +28000,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:25:41.119Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-20",
