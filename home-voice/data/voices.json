@@ -60435,7 +60435,7 @@
     "acb": "audio\\acb\\sud_vo_system_dear_kcna_037-03.acb",
     "wav": "audio\\wav\\sud_vo_system_dear_kcna_037-03.wav",
     "ja": "どんなに大きな夢も、先生となら叶えられる気がしますの！",
-    "zh": "无论多大的梦想，只要和老师一起就觉得能实现哇！",
+    "zh": "无论多么远大的梦想，\n和老师一起就一定能实现的！",
     "wav_source": "vgmstream",
     "duration": 5.807979166666667,
     "sample_rate": 48000,
@@ -60445,8 +60445,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T20:04:03.327Z"
   },
   {
     "voiceAssetId": "sud_vo_system_dear_kllj_021-01",
