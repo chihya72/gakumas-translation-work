@@ -28774,7 +28774,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-21.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-21.wav",
     "ja": "おぼろが綺麗\n焼き芋も食べたくなってきたわね",
-    "zh": "月色朦胧真美\n我也想吃烤红薯了",
+    "zh": "红叶真美……突然有点\n想吃烤红薯了呢。",
     "wav_source": "reused",
     "duration": 5.971520833333333,
     "sample_rate": 48000,
@@ -28783,10 +28783,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:32:14.438Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-22",
