@@ -61475,7 +61475,7 @@
     "acb": "audio\\acb\\sud_vo_system_dear_shro_037-03.acb",
     "wav": "audio\\wav\\sud_vo_system_dear_shro_037-03.wav",
     "ja": "今度は一夜限りじゃない。私たちの夢、また叶えよう。",
-    "zh": "这次不是仅限一夜。我们的梦想，再次实现吧。",
+    "zh": "下一次就不再仅限一夜了。\n我们的梦想，再实现一次吧。",
     "wav_source": "vgmstream",
     "duration": 5.5760625,
     "sample_rate": 48000,
@@ -61485,8 +61485,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:59:17.138Z"
   },
   {
     "voiceAssetId": "sud_vo_system_dear_ssmk_021-01",
