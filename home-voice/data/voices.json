@@ -56005,21 +56005,20 @@
     ],
     "acb": "audio\\acb\\sud_vo_system_dear_amao_024-03.acb",
     "wav": "audio\\wav\\sud_vo_system_dear_amao_024-03.wav",
-    "ja": "（笑）",
-    "zh": "（笑）",
+    "ja": "（喘息声）",
+    "zh": "（喘息声）",
     "wav_source": "vgmstream",
     "duration": 1.2070625,
     "sample_rate": 48000,
     "channels": 1,
     "sample_width": 2,
     "asr_error": "",
-    "ja_origin": "asr",
+    "ja_origin": "manual_viewer",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
-    "asr_review": [
-      "laughter_only"
-    ],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "asr_review": [],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T11:58:00.713Z"
   },
   {
     "voiceAssetId": "sud_vo_system_dear_amao_025-01",
