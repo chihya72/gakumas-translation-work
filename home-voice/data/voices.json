@@ -27702,7 +27702,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-07.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-07.wav",
     "ja": "お、気にしないで。見てるだけだから。",
-    "zh": "哦，别在意。我只是看看而已。",
+    "zh": "嗯嗯……啊，别在意。\n我只是看看而已。",
     "wav_source": "reused",
     "duration": 5.467458333333333,
     "sample_rate": 48000,
@@ -27711,11 +27711,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:03:03.626Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-08",
