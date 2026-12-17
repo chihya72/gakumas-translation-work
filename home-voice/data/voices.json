@@ -28844,7 +28844,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-24.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-24.wav",
     "ja": "寒くたって関係ないわ。ランニング一緒にどうかしら？",
-    "zh": "就算冷也没关系。要不要一起跑步呢？",
+    "zh": "就算天冷也没关系。\n要不要和我一起跑步？",
     "wav_source": "reused",
     "duration": 4.792041666666667,
     "sample_rate": 48000,
@@ -28853,10 +28853,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:36:59.242Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-25",
