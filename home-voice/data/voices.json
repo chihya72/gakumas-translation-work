@@ -37656,7 +37656,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-ttmr-3-019_home_cmmn-02.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-ttmr-3-019_home_cmmn-02.wav",
     "ja": "TPO的に。今は私をどう呼ぶんですか？",
-    "zh": "按TPO来说，现在你该怎么称呼我呢？",
+    "zh": "按场合来说，\n你现在要怎么称呼我？",
     "wav_source": "vgmstream",
     "duration": 4.4775,
     "sample_rate": 48000,
@@ -37666,11 +37666,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine",
+    "zh_origin": "manual_viewer",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:50:55.707Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-ttmr-3-019_home_cmmn-03",
