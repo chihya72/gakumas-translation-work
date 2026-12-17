@@ -28335,7 +28335,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-02.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-02.wav",
     "ja": "あなたのおさかつって何？真似しようと思うの。",
-    "zh": "你平时的应援活动是什么？我想学学。",
+    "zh": "你早上都做些什么？\n我打算模仿看看。",
     "wav_source": "reused",
     "duration": 3.5687083333333334,
     "sample_rate": 48000,
@@ -28344,10 +28344,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:44:22.062Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-03",
