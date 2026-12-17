@@ -28879,7 +28879,9 @@
     "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:37:21.650Z"
   },
   {
     "voiceAssetId": "sud_vo_system_kcna_home_birthday-01",
