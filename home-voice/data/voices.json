@@ -27870,7 +27870,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-14.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-14.wav",
     "ja": "宣言したからにはやる\nそれが十王セナだから",
-    "zh": "既然宣言了就一定会做到\n因为这就是十王星南。",
+    "zh": "既然宣言了就一定会做到，\n这就是十王星南。",
     "wav_source": "reused",
     "duration": 4.893104166666666,
     "sample_rate": 48000,
@@ -27879,11 +27879,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:21:36.594Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-15",
