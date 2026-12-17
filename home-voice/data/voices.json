@@ -27599,7 +27599,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-03.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-03.wav",
     "ja": "才能の使い方を知らない。そんな子は見逃せないわ。",
-    "zh": "不知道如何发挥自己的才能。那样的孩子，我可不会错过。",
+    "zh": "不懂得如何发挥自身才能，\n这样的孩子，我不能放着不管。",
     "wav_source": "reused",
     "duration": 4.464395833333334,
     "sample_rate": 48000,
@@ -27608,11 +27608,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T17:51:04.940Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-04",
