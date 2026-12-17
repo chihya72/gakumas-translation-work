@@ -28452,7 +28452,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-07.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-07.wav",
     "ja": "充実した一日だったわ。明日もよろしくね。",
-    "zh": "真是充实的一天呢。明天也请多关照。",
+    "zh": "真是充实的一天呢。\n明天也请多关照。",
     "wav_source": "reused",
     "duration": 4.18725,
     "sample_rate": 48000,
@@ -28461,10 +28461,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:50:25.234Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-08",
