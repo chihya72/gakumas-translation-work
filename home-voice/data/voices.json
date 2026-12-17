@@ -37614,7 +37614,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-hrnm-3-019_home_cmmn-03.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-hrnm-3-019_home_cmmn-03.wav",
     "ja": "プリマステラ\nまだ幸せな夢の中みたい",
-    "zh": "Prima Stella\n还像身处幸福的梦里一样。",
+    "zh": "启明星……\n我好像还身在幸福的梦里……",
     "wav_source": "vgmstream",
     "duration": 5.7787291666666665,
     "sample_rate": 48000,
@@ -37624,11 +37624,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine",
+    "zh_origin": "manual_viewer",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T20:07:32.967Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-ttmr-3-019_home_cmmn-01",
