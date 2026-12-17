@@ -19,6 +19,37 @@ def parse_files(files):
 
 
 class VoiceScanTests(unittest.TestCase):
+    def test_outdated_local_master_reads_referenced_tables_from_one_revision(self):
+        with patch("requests.Session") as session, patch.object(Path, "is_file", return_value=False):
+            get = session.return_value.__enter__.return_value.get
+            get.return_value.json.return_value = {"sha": "current"}
+            get.return_value.content = b"new"
+            online = scanner.collection_tables(Path("orig"), "owner/repo")
+            self.assertEqual({p.stem for p in online}, {"HomeMotion", "DearnessMotion", "CostumeMotion",
+                             "ProduceScheduleMotion", "LoginBonusMotion", "Costume", "IdolCard", "IdolCardSkin",
+                             "VoiceGroup", "Character"})
+            self.assertTrue(all("/current/gakumasu-diff/" in c.args[0] for c in get.call_args_list[1:]))
+            online[Path("orig") / "HomeMotion.yaml"] = b"- voiceAssetId: sud_vo_home_test\n"
+            refs, _, _ = scanner.read_master(Path("orig"), online)
+            self.assertEqual(scanner.bubble_scenes(refs["sud_vo_home_test"]), ["home"])
+
+    def test_five_scene_mapping_excludes_other_pages(self):
+        self.assertEqual(scanner.bubble_scenes({"scenes": ["卡牌主页", "主页互动", "亲密度", "服装专属",
+                                                           "换装互动", "培育日程", "登录奖励"]}),
+                         ["home", "dearness", "costume", "schedule", "login"])
+        self.assertEqual(scanner.bubble_scenes({"scenes": ["名册详情", "偶像剧情", "偶像成就", "工作", "竞技场",
+                                                           "培育周次", "培育行动切换", "公开课", "摄影"]}), [])
+
+    def test_one_click_workflows_keep_translation_optional(self):
+        app = run.MenuApp()
+        with patch.object(app, "stage") as stage:
+            app.step(11)
+            self.assertEqual([c.args[0] for c in stage.call_args_list], ["collect", "convert", "asr", "export"])
+            stage.reset_mock()
+            app.step(7)
+            self.assertEqual([c.args[0] for c in stage.call_args_list],
+                             ["collect", "convert", "asr", "prepare", "translate", "export"])
+
     def test_references_resolve_groups_deduplicate_and_keep_unknowns(self):
         files = {
             "VoiceGroup.yaml": "- id: voice_group-a\n  voiceAssetId: sud_vo_one\n  title: Test\n",

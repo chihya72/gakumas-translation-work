@@ -74,6 +74,27 @@ class CollectTests(unittest.TestCase):
         job.save.assert_not_called()
         self.assertTrue(job.voices[0]['reviewed'])
 
+    def test_scene_refresh_missing_audio_and_later_download_preserve_existing_text(self):
+        job = self.job()
+        targets = {self.existing_id: (['home', 'dearness'], {'amao'}),
+                   self.new_id: (['schedule'], {'amao'}),
+                   'sud_vo_amao_battle': (['costume'], {'amao'})}
+        with patch.object(pipeline, 'collection_targets', return_value=targets):
+            client = self.collect(job, ['sud_vo_amao_battle'], [])
+            self.assertEqual([item['name'] for item in client.download.call_args.args[0]],
+                             [self.new_id + '.acb', 'sud_vo_amao_battle.acb'])
+            self.assertEqual(job.voices[0]['scenes'], ['home', 'dearness'])
+            self.assertEqual(job.voices[0]['zh'], '人工译文')
+            self.assertTrue(job.voices[0]['reviewed'])
+            self.assertEqual(job.voices[1]['scenes'], ['costume'])
+            self.assertTrue(job.voices[2]['audio_missing'])
+            client = self.collect(job, [self.new_id], [])
+            self.assertEqual(len(job.voices), 3)
+            self.assertNotIn('audio_missing', job.voices[2])
+            self.assertEqual([item['name'] for item in client.download.call_args.args[0]], [self.new_id + '.acb'])
+            self.assertEqual(pipeline.voice_character('sud_vo_general_part_jsna_001', {'hmsz', 'jsna'},
+                                                       {'jsna': '星南', 'hmsz': '美鈴'}), 'jsna')
+
     def test_local_source_still_skips_known_ids_without_calling_network(self):
         job = self.job()
         job.config.update(source_mode='local', source_acb='local-acb')

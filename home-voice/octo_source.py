@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -58,6 +59,7 @@ class OctoClient:
         except ImportError as error:
             raise RuntimeError("Octo 下载需要 requests、pycryptodome、protobuf>=4.25；请安装 resource-requirements.txt") from error
         self.http = requests
+        self.sessions = threading.local()
         self.settings = settings or {}
         self.version = int(self.settings.get("octo_version", DEFAULT_VERSION))
         self.probes = int(self.settings.get("octo_version_probes", 20))
@@ -69,6 +71,17 @@ class OctoClient:
     def url(self, version):
         return f"{API_BASE}v2/pub/a/{APP_ID}/v/{version}/list/0"
 
+    def get(self, url, **options):
+        # Keep connections per worker and retry transient read-only requests.
+        if not hasattr(self.sessions, "session"):
+            from urllib3.util.retry import Retry
+            retry = Retry(total=2, backoff_factor=0.6, allowed_methods={"GET"},
+                          status_forcelist=(429, 502, 503, 504))
+            session = self.http.Session()
+            session.mount("https://", self.http.adapters.HTTPAdapter(max_retries=retry))
+            self.sessions.session = session
+        return self.sessions.session.get(url, **options)
+
     def manifest(self):
         # Full list + local primary keys: failed downloads and switching from a
         # local source cannot cause an older, still-missing file to be forgotten.
@@ -76,7 +89,7 @@ class OctoClient:
         print(f"检查 Octo 版本（从 {self.version} 开始）…", flush=True)
         for offset in range(self.probes + 1):
             candidate = self.version + offset * 100
-            with self.http.get(self.url(candidate), headers=self.headers, timeout=(10, 30), stream=True) as response:
+            with self.get(self.url(candidate), headers=self.headers, timeout=(15, 30), stream=True) as response:
                 if response.status_code == 200:
                     latest = candidate
                 elif response.status_code not in {400, 404}:
@@ -84,7 +97,7 @@ class OctoClient:
                     raise RuntimeError(f"Unexpected Octo response: {response.status_code}")
         if latest is None:
             raise RuntimeError("没有找到可用的 Octo 版本，请调整 octo_version 或检查网络")
-        with self.http.get(self.url(latest), headers=self.headers, timeout=(10, 60)) as response:
+        with self.get(self.url(latest), headers=self.headers, timeout=(15, 60)) as response:
             response.raise_for_status()
             result = decode_manifest(response.content)
         self.version = latest
@@ -99,7 +112,7 @@ class OctoClient:
         target = Path(destination) / name
         if target.is_file() and target.stat().st_size > 0:
             return target
-        with self.http.get(url_format.replace("{o}", item["object_name"]), timeout=(10, 60)) as response:
+        with self.get(url_format.replace("{o}", item["object_name"]), timeout=(15, 60)) as response:
             response.raise_for_status()
             content = response.content
         if not content or (item.get("size", 0) > 0 and len(content) != item["size"]):

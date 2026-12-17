@@ -1,6 +1,6 @@
 # Gakumas Home Voice Translate
 
-Windows 本地主页语音处理仓库：收录 ACB、复用或转换 WAV、通过 OpenMOSS 转写日语，再复用既有翻译引擎生成简体中文字幕。
+Windows 本地气泡语音处理仓库：收录 ACB、复用或转换 WAV、通过 OpenMOSS 转写日语，再复用既有翻译引擎生成简体中文字幕。
 
 本项目已完整合入 `chihya72/gakumas-translation-work` 的 `home-voice/`。原语音仓库的提交历史、人工校对状态和处理资料保留；viewer 与剧情工作台共用工作仓库权限，语音每次“完成校对”独立生成一个 commit。
 
@@ -12,17 +12,32 @@ Windows 本地主页语音处理仓库：收录 ACB、复用或转换 WAV、通�
 
 | 编号 | 操作 |
 | --- | --- |
-| 1 | 默认从 Octo/CDN 下载并收录新增主页 ACB，仅按未收录 ID 增量加入 |
+| 1 | 自动检查主表，按五类场景增量收录，下载缺少的 ACB |
 | 2 | 准备 WAV，已有文件复用，缺失时由 vgmstream 转换 |
 | 3 | OpenMOSS 日语识别，仅处理缺失或失败项 |
 | 4 | 全量翻译所有有日文、无中文的条目 |
 | 5 | 导出日中 JSON/CSV 和正式中文字幕 |
 | 6 | 指定 ID/角色重识别、重翻译，导出/导入校对 CSV |
-| 7 | 一键按 1→2→3→4→5 增量更新 |
+| 7 | 五类语音一键增量更新，包含中文翻译（1 → 2 → 3 → 4 → 5） |
 | 8 | 查看进度、失败和待复核条目 |
 | 9 | 检测环境、修改路径和批次、管理本地热词 |
 | 10 | 只扫描主表和 Octo 清单，生成语音覆盖与差异报告 |
+| 11 | 更新未翻译队列，只下载、转换、识别和导出（1 → 2 → 3 → 5） |
 | 0 | 退出 |
+
+日常更新未翻译队列用 `python -B run.py --step 11`。需要同时翻译时用 `python -B run.py --step 7`。两项都会自动判断下列五类，无需手选 ID。完成后按原流程提交并推送工作仓库，线上网页才会读取更新。菜单不自动推送。
+
+| 网页分类 | 数据标签 | 主表范围 |
+| --- | --- | --- |
+| 主页 | `home` | 主页互动、卡牌主页及既有主页记录 |
+| 亲密度主页 | `dearness` | 亲密度 |
+| 换装 | `costume` | 换装互动、服装专属 |
+| 培育日程 | `schedule` | 日程候选，游戏端只在玩家点按角色后显示 |
+| 登录奖励 | `login` | 登录奖励 |
+
+同一 `voiceAssetId` 只收录一次，在 `data\voices.json` 的 `scenes` 数组保留所有适用标签。共用语音只需校对一次。尚无音频的主表 ID 标为 `audio_missing`，不转换或识别，后续收录自动补齐。
+
+默认 Octo 模式下，`voice_master_repo` 指向主表仓库。第 1 步核对线上 main 和 `voice_master_dir` 的版本。版本不一致或缺少本地文件时，在内存里读取同一次提交的相关主表，不改动主表工作区。若网络请求失败且本地主表完整，会提示并回退到本地版本。只读本地主表可将 `voice_master_repo` 留空。旧版独立项目未配置 `voice_master_dir` 时仍仅收录主页。
 
 也可以运行 `python run.py --step 3`，或用 `python run.py --check` 只检查环境。菜单启动无需在当前 Python 中安装 Torch；第 3 步自动使用 `config.json` 中 OpenMOSS 的独立虚拟环境。
 
@@ -38,7 +53,7 @@ python -m pip install -r resource-requirements.txt
 
 `Character.yaml` 只用于将角色编号映射为日语名字，识别热词仍读取本项目的 `data\hotwords.json`。第 3、4 步仍需单独准备并配置 OpenMOSS 模型环境和翻译引擎。
 
-`source_mode: "octo"` 为默认来源，设为 `"local"` 可使用原有 `source_acb` 解包目录。`octo_version` 为起始版本，每次按 `+100` 探测 `octo_version_probes` 个后续候选并记住可用版本；`download_workers` 控制下载并发。启动菜单和查看进度不会请求网络。第 1 步读取完整清单、只下载未收录的主页语音，已有 ACB 和人工校对不覆盖。部分下载失败时先收录成功文件，下次第 1 步只补未收录 ID。
+`source_mode: "octo"` 为默认来源，设为 `"local"` 可使用原有 `source_acb` 解包目录。`octo_version` 为起始版本，每次按 `+100` 探测 `octo_version_probes` 个后续候选并记住可用版本；`download_workers` 控制下载并发。启动菜单和查看进度不会请求网络。第 1 步读取完整清单，只下载五类语音缺少的 ACB，保留已有音频和人工校对。部分下载失败时先收录成功文件，下次第 1 步只补缺失文件。
 
 第 3 步自动启动专用识别子进程，结束后自动关闭并释放模型内存和显存，不启动 OpenMOSS 网页服务。每次启动的进程树归属独立 Windows Job Object，Ctrl+C 只停止本次任务及其子进程，已完成批次保留；不会查找或结束其他程序。
 
@@ -59,11 +74,11 @@ python -m pip install -r resource-requirements.txt
 
 ## 只扫描语音更新
 
-安装 `resource-requirements.txt` 中的依赖后，在本目录运行 `python -B run.py --step 10`。这一步始终联网读取 Octo 清单，只读本地原始主表和 `data\voices.json`。它不会拉取仓库、下载音频、执行识别或翻译，也不会修改收录库、配置或正式字幕。第 7 步仍按原有主页收录流程运行。
+安装 `resource-requirements.txt` 中的依赖后，在本目录运行 `python -B run.py --step 10`。这一步始终联网读取 Octo 清单，只读本地原始主表和 `data\voices.json`。它不会拉取仓库、下载音频、执行识别或翻译，也不会修改收录库、配置或正式字幕。第 7 和 11 步使用相同场景规则独立收录，无需先运行第 10 步。
 
 默认主表路径为 `..\..\gakumas-master-translation-pm\gakumasu-diff\orig`，可在 `config.json` 设置 `voice_master_dir`。独立入口 `voice_scan.py` 支持 `--master-dir` 和 `--output-dir`，传入已有目录。主表版本取自原始主表目录上一级的 `master-version.txt`。
 
-- `exports\voice_scan.md` 汇总场景覆盖量、未收录条目和同名文件大小。首批包括主页互动、卡牌主页、亲密度、名册详情、偶像剧情和偶像成就。按完整 ID 去重，跨场景的同一条语音只在覆盖表计一次。跳过 `sud_vo_adv_` 剧情资源。
+- `exports\voice_scan.md` 汇总场景覆盖量、未收录条目和同名文件大小。首批按五类气泡场景汇总。只出现在资源索引中的历史主页语音仍保留在工作台。按完整 ID 去重，跨场景的同一条语音只在覆盖表计一次。跳过 `sud_vo_adv_` 剧情资源。
 - `exports\voice_scan.csv` 可按场景、收录状态、同名 ACB 和来源筛选。变化项排在最前。清单匹配仅说明有同名 ACB，无法据此确认游戏是否已有字幕。原生文本候选和无法判断场景的语音另列。
 - `exports\voice_scan.json` 保存本次结果和差异。首次运行或没有上次报告时只统计现有缺口。保留此文件，下次在同一目录运行即可区分首次出现、场景复用、清单增减、对象标识或大小变化、校对状态变化等。清单版本号单独变化不会将语音标成新增。清单请求或主表解析失败时保留上次报告。
 
@@ -72,7 +87,7 @@ python -m pip install -r resource-requirements.txt
 ## 数据和依赖
 
 - `tools\vgmstream-win64`：完整本地转换工具及许可证，纳入 Git。
-- `audio\acb`：原始主页语音副本，纳入 Git；源文件不移动或删除。
+- `audio\acb`：原始气泡语音副本，纳入 Git；源文件不移动或删除。
 - `audio\wav`：识别输入，保存在本地，Git 忽略。
 - `data\hotwords.json`：独立维护的本地日语热词表，分为人名、昵称、歌曲/作品标题、专有词。精简掉客人、学生等通用标签，补齐当前主要角色全名及常用名字。ASR 使用所有分类并去重，不按角色筛选、不注入角色卡或人物背景、不混入中文译法，也不机械替换识别稿。
 - `data\name_dictionary.json`：首次收录时复制的旧词典，仅作历史资料；运行时不读取它，也不读取外部 name_dictionary.json。更新本地热词不会自动重识别旧条目；需要时使用第 6 项指定范围。
@@ -90,7 +105,7 @@ ASR 默认每批 8 条，显存不足时自动拆分。翻译每批最多 250 �
 
 导出时将中文译文中机翻遗留的连续日语笑声 `ふふ` 规范为对应的 `呵呵`，将已发现的繁体字“傭”规范为“佣”，并在总表记录处理标记；日语识别原文和原始机翻 CSV 保留不变。角色名沿用既有配置，包括“手毬／小毬”的写法。
 
-原始 ASR 与机翻均为自动稿，热词只能辅助模型，不保证姓名完全正确。解析失败、截断、整句重复或疑似输出中文的识别会使用更明确的转写提示单条重试，并以 1.1 的重复惩罚避免贪心解码陷入字符循环；重试仍使用全部本地热词，原始记录保留。使用第 6 项或 `-Stage asr -RedoAsr` 可明确重识别选中范围；原文发生变化时清空对应机翻，防止错误复用旧译文。翻译成功逐批保存，再次运行跳过已翻译行；失败请求不在外层原样重复。中文缺失时不会导出不完整的正式字幕文件。
+原始 ASR 与机翻均为自动稿，热词只能辅助模型，不保证姓名完全正确。解析失败、截断、整句重复或疑似输出中文的识别会使用更明确的转写提示单条重试，并以 1.1 的重复惩罚避免贪心解码陷入字符循环；重试仍使用全部本地热词，原始记录保留。使用第 6 项或 `-Stage asr -RedoAsr` 可明确重识别选中范围；原文发生变化时清空对应机翻，防止错误复用旧译文。翻译成功逐批保存，再次运行跳过已翻译行；失败请求不在外层原样重复。日中对照包含全部条目。正式字幕只包含非空中文，新加入的待译语音不会阻断已译内容更新。若旧字幕中的 ID 丢失或原译文被清空，会保留原正式文件。仅笑声的识别结果保留 `（笑）` 并标记待复核。
 
 ASR 在生成的完整片段结束时间达到 WAV 实测时长时停止，允许 0.12 秒的末尾时间戳误差；也会停止在剩余音频时长内明显不可能说完的未闭合尾段，只保留此前完整的转写片段，避免声音结束后继续凭热词生成内容。缺说话人标签但保留时间戳的输出也可解析。只清理与前段全文相同、至少 12 个日语字符却落在不超过 0.2 秒内的伪重复尾段，保留正常时长的重复发言。原始输出和完整分段均保留。
 
@@ -100,8 +115,8 @@ ASR 在生成的完整片段结束时间达到 WAV 实测时长时停止，允�
 
 第 6 项可按完整 voiceAssetId、角色码、`@ID列表文件` 或 `*` 选择范围。导出 `exports\home_voice_review.csv`，修改 ja/zh 后再导入。修改日文而不修改中文时，清空对应旧中文；同时填写的新中文会保留。导入先检查所有 ID 和字段，再整体应用。之后执行第 4 步补齐中文、第 5 步导出。
 
-`D:\GIT\gakumas-viewer` 已接入“主页语音”页，上线后自动从 `chihya72/gakumas-translation-work` 的 `main` 分支下 `home-voice/` 读取数据，用 vgmstream WebAssembly 在浏览器中按需解码 ACB。状态为全部、AI识别待复核、待校对、已校对。日中编辑自动暂存草稿，使用 viewer 原有 GitHub 登录后点击“完成校对”，只保存本条文本并标记为已校对，在工作仓库生成一个 commit。原稿区与仓库内 CSV 显示字面量 `\n`，输入框显示实际换行。页面没有目录选择和导入导出按钮；本地 CSV 维护仍使用 run.py 第 6 项。WAV 只在浏览器内存或本地识别目录中存在，不进 GitHub。
+`D:\GIT\gakumas-viewer` 已接入“气泡语音”页，上线后自动从 `chihya72/gakumas-translation-work` 的 `main` 分支下 `home-voice/` 读取数据，用 vgmstream WebAssembly 在浏览器中按需解码 ACB。默认显示未翻译队列，包含仍待音源、待识别或待复核的缺中文记录。可按场景、角色、状态、ID 或台词组合筛选。场景统计基于仓库数据，浏览器草稿不计入已翻译进度。气泡示意优先显示中文，无中文时使用日文，可切换共用场景及日程星标。实际布局由插件读取游戏控件计算。日中编辑自动暂存草稿，使用 viewer 原有 GitHub 登录后点击“完成校对”，只保存本条文本并标记为已校对，在工作仓库生成一个 commit。原稿区与仓库内 CSV 显示字面量 `\n`，输入框显示实际换行。页面没有目录选择和导入导出按钮；本地 CSV 维护仍使用 run.py 第 6 项。WAV 只在浏览器内存或本地识别目录中存在，不进 GitHub。
 
 viewer 保存的人工日文标记为 `manual_viewer`，CSV 导入标记为 `manual_csv`，普通增量流程保留人工稿。识别期间总表若发生外部校对，保留该修改，原始识别结果仍写入日志供复核。
 
-公开项目：[chihya72/gakumas-translation-work/home-voice](https://github.com/chihya72/gakumas-translation-work/tree/main/home-voice)。在线校对入口：[主页语音](https://chihya72.github.io/gakumas-viewer/home-voice)。本地更新完成后将文本与 ACB 同步到工作仓库 main；WAV、模型和 API 密钥不上传。本项目不部署游戏文件、不启动或重启游戏。
+公开项目：[chihya72/gakumas-translation-work/home-voice](https://github.com/chihya72/gakumas-translation-work/tree/main/home-voice)。在线校对入口：[气泡语音](https://chihya72.github.io/gakumas-viewer/home-voice?status=untranslated)。本地更新完成后将文本与 ACB 同步到工作仓库 main；WAV、模型和 API 密钥不上传。本项目不部署游戏文件、不启动或重启游戏。

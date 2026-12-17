@@ -14,6 +14,29 @@ spec.loader.exec_module(pipeline)
 
 
 class PipelineTests(unittest.TestCase):
+    def test_nonverbal_laughter_requires_an_explicit_event(self):
+        self.assertTrue(pipeline.laughter_only("[0.08][S01][laughs][1.14]"))
+        self.assertFalse(pipeline.laughter_only("[0.08][S01][1.14]"))
+        self.assertFalse(pipeline.laughter_only("[laughs]こんにちは"))
+
+    def test_partial_catalog_exports_translated_ids_only_and_preserves_existing_subtitles(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
+            root = Path(directory)
+            rows = [dict(voiceAssetId=cue, speaker="麻央", ja="声", zh=zh, acb="a", wav="w")
+                    for cue, zh in (("old", "已校对"), ("new", "新译文"), ("empty", " "))]
+            pipeline.write_json(root / "data" / "voices.json", rows)
+            path = root / "exports" / "home_voice_subtitles.json"
+            pipeline.write_json(path, {"subtitles": [{"voiceAssetId": "old", "text": "原文"}]})
+            job = pipeline.Pipeline(root)
+            job.export()
+            subs = pipeline.read_json(path)["subtitles"]
+            self.assertEqual([r["voiceAssetId"] for r in subs], ["old", "new"])
+            self.assertEqual(len(pipeline.read_json(root / "exports" / "home_voice_bilingual.json")), 3)
+            job.clear_translations({"old"})
+            with self.assertRaisesRegex(ValueError, "已有字幕"):
+                job.export()
+            self.assertEqual(pipeline.read_json(path)["subtitles"], subs)
+
     def test_viewer_correction_during_asr_is_not_overwritten(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
             root = Path(directory)

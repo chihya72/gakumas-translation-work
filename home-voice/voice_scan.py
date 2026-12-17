@@ -41,14 +41,64 @@ GROUPS = {
     ("IdolCard", "produceScheduleBackVoiceGroupId"): "培育日程",
     ("Costume", "voiceGroupId"): "服装专属",
 }
-FIRST = ("主页互动", "卡牌主页", "亲密度", *PAGES.values())
+BUBBLE_SCENES = {
+    "home": ("主页互动", "卡牌主页"),
+    "dearness": ("亲密度",),
+    "costume": ("换装互动", "服装专属"),
+    "schedule": ("培育日程",),
+    "login": ("登录奖励",),
+}
+FIRST = tuple(scene for group in BUBBLE_SCENES.values() for scene in group)
 ADV = "sud_vo_adv_"
 
 
-def master_rows(path):
+def bubble_scenes(ref):
+    scenes = ref.get("scenes", ())
+    return [key for key, labels in BUBBLE_SCENES.items() if any(label in scenes for label in labels)]
+
+
+def master_folder(config, root):
+    return project_path(config.get("voice_master_dir") or
+                        root.parent.parent / "gakumas-master-translation-pm" / "gakumasu-diff" / "orig", root)
+
+
+def collection_tables(folder, repo):
+    """Use a single upstream revision when the local master is out of date."""
+    if not repo:
+        return None
+    import requests
+    tables = {table for table, scene in SCENES.items() if scene in FIRST}
+    tables.update(table for (table, _), scene in GROUPS.items() if scene in FIRST)
+    tables.update(("VoiceGroup", "Character"))
+    local = folder.parent / "master-version.txt"
+    try:
+        with requests.Session() as http:
+            def fetch(url):
+                response = http.get(url, timeout=(10, 45))
+                response.raise_for_status()
+                return response
+
+            revision = fetch(f"https://api.github.com/repos/{repo}/commits/main").json()["sha"]
+            base = f"https://raw.githubusercontent.com/{repo}/{revision}/gakumasu-diff"
+            version = fetch(f"{base}/master-version.txt").content.decode("utf-8-sig").strip()
+            if (local.is_file() and local.read_text(encoding="utf-8-sig").strip() == version
+                    and all((folder / f"{name}.yaml").is_file() for name in tables)):
+                print("本地主表与线上版本一致。", flush=True)
+                return None
+            print("读取线上五类语音所需主表，保留本地工作区。", flush=True)
+            return {folder / f"{name}.yaml": fetch(f"{base}/orig/{name}.yaml").content
+                    for name in sorted(tables)}
+    except requests.RequestException as error:
+        if not all((folder / f"{name}.yaml").is_file() for name in tables):
+            raise
+        print(f"线上主表读取失败，本次改用本地主表，可能缺少新引用。{error}", flush=True)
+        return None
+
+
+def master_rows(path, content=None):
     # The master exporter writes a top-level list. Skip unrelated records in
     # large tables (ProduceCard alone is tens of MB) before parsing their YAML.
-    raw = path.read_bytes().removeprefix(b"\xef\xbb\xbf")
+    raw = (path.read_bytes() if content is None else content).removeprefix(b"\xef\xbb\xbf")
     if not any(marker in raw for marker in (b"sud_vo_", b"voice_group-", b"Voice", b"voice")):
         return
     if raw.startswith(b"- "):
@@ -77,8 +127,8 @@ def scalars(value, key=""):
         yield key, value
 
 
-def read_master(folder):
-    files = sorted([*folder.glob("*.yaml"), *folder.glob("*.yml")])
+def read_master(folder, contents=None):
+    files = sorted(contents if contents is not None else [*folder.glob("*.yaml"), *folder.glob("*.yml")])
     if not files:
         raise FileNotFoundError(f"找不到原始主表 YAML，请检查 --master-dir 或 voice_master_dir（{folder}）")
     refs = defaultdict(lambda: defaultdict(set))
@@ -86,7 +136,7 @@ def read_master(folder):
     unusual = Counter()
     for path in files:
         table = path.stem
-        for row in master_rows(path):
+        for row in master_rows(path, contents[path] if contents is not None else None):
             for field, value in scalars(row):
                 origin = f"{table}.{field}"
                 if value.startswith("voice_group-") and field != "id":
@@ -169,7 +219,9 @@ def compare(refs, catalog, resources, characters):
             codes.add(row["characterCode"])
         if not codes:
             codes.update(part for part in re.split(r"[-_]", cue[7:]) if part in characters)
-        if cue in known:
+        if row.get("audio_missing"):
+            status = "待下载" if cue in resources else "待音源"
+        elif cue in known:
             status = "有中文" if row.get("zh", "").strip() else "待翻译" if row.get("ja", "").strip() else "待识别"
         else:
             status = "未收录"
@@ -224,7 +276,7 @@ def changes_since(previous, current):
 
 def stats(rows):
     rows = list(rows)
-    pending = [r for r in rows if r["status"] == "未收录"]
+    pending = [r for r in rows if r["status"] in ("未收录", "待音源", "待下载")]
     found = [r for r in pending if r["resource"]]
     return [len(rows), sum(r["status"] == "有中文" for r in rows),
             sum(r["status"] in ("待翻译", "待识别") for r in rows), len(found),
@@ -266,17 +318,22 @@ def summary(report):
         group = [r for r in values if r["scope"] == scope]
         if group:
             lines.append(table_line(scope, group))
-    lines.extend(["", "各行互斥。仅索引指只出现在语音名册或资源下载表的条目。原生文本候选单列，不计入场景补录量。"])
+    lines.extend(["", "各行互斥。首批为主表可定位的五类气泡语音。仅索引包括仅出现在名册或资源下载表的历史语音。"
+                  "原生文本候选单列，不计入场景补录量。"])
     for label, scenes in (("首批场景", FIRST), ("其他场景", sorted({s for r in values for s in r["scenes"]} - set(FIRST)))):
         note = "同一条语音可以属于多个页面，分行数字不能直接相加。"
         if label == "其他场景":
             note += "此处包含与首批共用的语音，顶部覆盖表已将这些 ID 归入首批。"
         lines.extend(["", f"## {label}", "", note, "", *header])
-        for scene in scenes:
-            lines.append(table_line(scene, (r for r in values if scene in r["scenes"])))
+        if label == "首批场景":
+            for group in BUBBLE_SCENES.values():
+                lines.append(table_line("、".join(group), (r for r in values if set(group).intersection(r["scenes"]))))
+        else:
+            for scene in scenes:
+                lines.append(table_line(scene, (r for r in values if scene in r["scenes"])))
         lines.append(table_line("合并去重", (r for r in values if set(scenes).intersection(r["scenes"]))))
     lines.extend(["", "## 首批未匹配到同名文件的语音", ""])
-    unmatched = [cue for cue, r in rows.items() if r["scope"] == "首批" and r["status"] == "未收录" and not r["resource"]]
+    unmatched = [cue for cue, r in rows.items() if r["scope"] == "首批" and r["status"] in ("未收录", "待音源") and not r["resource"]]
     if not unmatched:
         lines.append("无。")
     else:
@@ -316,8 +373,7 @@ def csv_report(report, previous):
 
 def scan(root=ROOT, master_dir=None, output_dir=None):
     config = read_json(root / "config.json", {})
-    folder = master_dir or project_path(config.get("voice_master_dir") or
-                                        root.parent.parent / "gakumas-master-translation-pm" / "gakumasu-diff" / "orig", root)
+    folder = master_dir or master_folder(config, root)
     output = output_dir or root / "exports"
     if not output.is_dir():
         raise FileNotFoundError(f"报告目录不存在 {output}")

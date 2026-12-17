@@ -11,16 +11,17 @@ from pipeline import ROOT, Pipeline, character_master_path, load_hotwords, octo_
 from process_runner import run_child
 
 MENU = """
-1. 下载／扫描并收录新增 ACB（默认 Octo/CDN）
+1. 按主表收录五类气泡语音，补齐缺失 ACB（默认 Octo/CDN）
 2. 准备 WAV（优先复用，缺失时转换）
 3. OpenMOSS 日语识别（只处理缺失或失败项）
 4. 翻译全部未翻译文本
 5. 导出中文字幕和日中对照
 6. 校对与指定语音重跑
-7. 一键增量更新（1 → 2 → 3 → 4 → 5）
+7. 五类语音一键增量更新，含中文翻译（1 → 2 → 3 → 4 → 5）
 8. 查看进度、失败和待复核条目
 9. 设置路径、批次和本地热词表
 10. 扫描主表与 Octo 语音清单，生成差异报告（不下载音频）
+11. 五类语音更新到日语识别并导出，不翻译（1 → 2 → 3 → 5）
 0. 退出
 """
 GROUP_NAMES = {"characters": "人名", "aliases": "昵称", "songs_and_titles": "歌曲和作品标题", "terms": "专有词"}
@@ -72,8 +73,8 @@ class MenuApp:
                 self.stage(stage, only)
         elif number == 6:
             self.maintenance()
-        elif number == 7:
-            for step in range(1, 6):
+        elif number in (7, 11):
+            for step in ((1, 2, 3, 4, 5) if number == 7 else (1, 2, 3, 5)):
                 print(f"\n执行第 {step} 步", flush=True)
                 self.step(step)
         elif number == 8:
@@ -86,9 +87,9 @@ class MenuApp:
 
     def show_progress(self, details=False):
         progress = self.job().progress()
-        new_count = '第 10 步只扫描，第 1 步收录主页语音' if progress['source_mode'] == 'octo' else str(len(progress['new_ids']))
+        new_count = '第 10 步只扫描，第 1 步收录五类气泡语音' if progress['source_mode'] == 'octo' else str(len(progress['new_ids']))
         print(f"\n总数 {progress['total']} | 新增未收录 {new_count} | "
-              f"待转换 {len(progress['missing_wav'])} | 待识别 {len(progress['pending_asr'])} | "
+              f"待音源 {len(progress['missing_acb'])} | 待转换 {len(progress['missing_wav'])} | 待识别 {len(progress['pending_asr'])} | "
               f"待翻译 {len(progress['pending_translation'])} | "
               f"识别失败 {len(progress['asr_errors'])} | 待复核 {len(progress['review'])}")
         if not progress["source_available"]:
@@ -217,7 +218,7 @@ class MenuApp:
         config = read_json(path)
         keys = ["source_mode", "octo_client", "octo_version", "octo_version_probes", "download_workers",
                 "source_acb", "reuse_wav", "moss_repo", "translation_engine", "translation_memory",
-                "character_master", "subtitle_template", "asr_batch_size", "asr_max_tokens",
+                "character_master", "voice_master_dir", "subtitle_template", "asr_batch_size", "asr_max_tokens",
                 "translation_batch_size", "translation_concurrency"]
         for index, key in enumerate(keys, 1):
             print(f"{index}. {key} = {config.get(key, '')}")
@@ -239,7 +240,7 @@ class MenuApp:
             value = int(value)
             if value < 0 or (value == 0 and key != "octo_version_probes"):
                 raise ValueError("数值必须为正整数，版本探测次数可为 0")
-        elif key in {"octo_client", "character_master"}:
+        elif key in {"octo_client", "character_master", "voice_master_dir"}:
             value = str(Path(value))
         else:
             if not Path(value).is_absolute():
@@ -261,15 +262,15 @@ class MenuApp:
 
     def interactive(self):
         while True:
-            print("\n==== Gakumas Home Voice Translate ====")
+            print("\n==== Gakumas 气泡语音工作流 ====")
             try:
                 self.show_progress()
                 print(MENU)
                 text = input("请输入步骤编号：").strip()
                 if text == "0":
                     return
-                if text not in {str(index) for index in range(1, 11)}:
-                    print("请输入 0～10。")
+                if text not in {str(index) for index in range(1, 12)}:
+                    print("请输入 0～11。")
                     continue
                 self.step(int(text))
             except KeyboardInterrupt:
@@ -282,7 +283,7 @@ class MenuApp:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--step", type=int, choices=range(11), help="Run one menu step directly")
+    parser.add_argument("--step", type=int, choices=range(12), help="Run one menu step directly")
     parser.add_argument("--check", action="store_true", help="Check local dependencies without ASR or API requests")
     parser.add_argument("--root", type=Path, default=ROOT, help="Project data directory")
     arguments = parser.parse_args()

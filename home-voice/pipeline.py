@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 VOICE_PATTERN = re.compile(r"^sud_vo_.*_home_.+\.acb$")
-CHARACTER_PATTERN = re.compile(r"^sud_vo_system_(?:cidol-)?([a-z0-9]+)(?:-\d+-\d+)?_home_")
+ACB_NAME = re.compile(r"^sud_vo_[a-zA-Z0-9_-]+\.acb$")
 EVENT_PATTERN = re.compile(
     r"\[(?:laughs|laughter|chuckles|sighs|gasps|coughs|breathing|music|applause)\]", re.I
 )
@@ -81,11 +81,12 @@ def audio_info(path: Path) -> dict:
                 "sample_width": audio.getsampwidth()}
 
 
-def character_names(path: Path) -> dict[str, str]:
+def character_names(path: Path, content=None) -> dict[str, str]:
     # Character.yaml has top-level '- id' and scalar firstName fields.
     names = {}
     code = None
-    for line in path.read_text(encoding="utf-8-sig").splitlines():
+    text = path.read_text(encoding="utf-8-sig") if content is None else content.decode("utf-8-sig")
+    for line in text.splitlines():
         match = re.fullmatch(r"- id: (\S+)", line)
         if match:
             code = match[1]
@@ -93,6 +94,36 @@ def character_names(path: Path) -> dict[str, str]:
         if match and code:
             names[code] = match[1].strip('"\'')
     return names
+
+
+def collection_targets(config, root, names=None):
+    # Old standalone home-only projects can still run without the master checkout.
+    if not config.get("voice_master_dir"):
+        return None
+    from voice_scan import bubble_scenes, collection_tables, master_folder, read_master
+    folder = master_folder(config, root)
+    event("reading_voice_master", folder=str(folder))
+    repo = config.get("voice_master_repo") if config.get("source_mode") == "octo" else None
+    contents = collection_tables(folder, repo)
+    character_file = folder / "Character.yaml"
+    if names is not None and (contents or character_file.is_file()):
+        for code, name in character_names(character_file, contents.get(character_file) if contents else None).items():
+            names.setdefault(code, name)
+    refs, _, _ = read_master(folder, contents)
+    return {cue: (tags, ref.get("characters", ())) for cue, ref in refs.items()
+            if (tags := bubble_scenes(ref))}
+
+
+def collection_scenes(targets, cue):
+    if targets is None:
+        return ["home"] if VOICE_PATTERN.fullmatch(cue + ".acb") else []
+    return targets[cue][0] if cue in targets else []
+
+
+def voice_character(cue, codes, names):
+    # A motion can be shared by different idols. The filename identifies the speaker.
+    code = next((part for part in re.split("[-_]", cue[7:]) if part in names), "")
+    return code or (next(iter(codes)) if len(codes) == 1 else "")
 
 
 @dataclass
@@ -147,6 +178,11 @@ def clean_text(raw: str, segments: list) -> tuple[str, bool]:
         return "\n".join(part for part in parts if part), False
     plain = re.sub(r"\[(?:\d+(?:\.\d+)?|S\d+)\]", "", raw)
     return EVENT_PATTERN.sub("", plain).strip(), True
+
+
+def laughter_only(raw: str) -> bool:
+    content = re.sub(r"\[(?:\d+(?:\.\d+)?|S\d+)\]|\s+", "", raw)
+    return bool(re.fullmatch(r"(?:\[(?:laughs|laughter|chuckles)\])+", content, re.I))
 
 
 def repeated_transcript(text: str) -> bool:
@@ -215,13 +251,17 @@ class Pipeline:
             voice_id = row["voiceAssetId"]
             previous = self.loaded_rows.get(voice_id)
             other = latest.get(voice_id)
-            if previous and other and (other.get("ja") != previous.get("ja") or other.get("zh") != previous.get("zh")):
+            if previous and other and any(other.get(key) != previous.get(key)
+                                          for key in ("ja", "zh", "reviewed", "reviewed_at")):
                 if not preserve_translations:
                     raise RuntimeError(f"Voice changed during maintenance: {voice_id}; reload before editing")
                 # A viewer edit made while ASR was running stays authoritative.
                 # Raw ASR is already appended, so its result remains available for review.
+                tags = row.get("scenes")
                 row.clear()
                 row.update(other)
+                if tags:
+                    row["scenes"] = tags
         for row in self.voices:
             other = latest.get(row["voiceAssetId"], {})
             if preserve_translations and not row.get("zh") and other.get("zh") and row.get("ja") == other.get("ja"):
@@ -236,40 +276,72 @@ class Pipeline:
 
     def collect(self):
         names = character_names(character_master_path(self.config, self.root))
+        targets = collection_targets(self.config, self.root, names)
         indexed = {row["voiceAssetId"]: row for row in self.voices}
+        if len(indexed) != len(self.voices):
+            raise ValueError("Duplicate voiceAssetId in catalog")
+        updated = 0
+        for cue, row in indexed.items():
+            if targets is None:
+                continue
+            tags = collection_scenes(targets, cue)
+            if not tags and VOICE_PATTERN.fullmatch(cue + ".acb"):
+                tags = ["home"]  # Keep historical homepage entries absent from current motion tables.
+            if tags and row.get("scenes") != tags:
+                row["scenes"] = tags
+                updated += 1
+
+        def wanted(name):
+            if not ACB_NAME.fullmatch(name):
+                return False
+            cue = name[:-4]
+            row = indexed.get(cue)
+            return bool(collection_scenes(targets, cue)) and (
+                not row or row.get("audio_missing") or not (self.root / "audio" / "acb" / name).is_file())
+
         failures = []
         if self.config.get("source_mode", "local") == "octo":
             client = load_octo_client(self.config, self.root)
             manifest = client.manifest()
             self.config["octo_version"] = manifest["version"]
             write_json(self.root / "config.json", self.config)
-            pending = [item for item in manifest["resources"]
-                       if VOICE_PATTERN.fullmatch(item["name"]) and Path(item["name"]).stem not in indexed]
+            pending = [item for item in manifest["resources"] if wanted(item["name"])]
             event("home_voice_download", pending=len(pending), version=manifest["version"], revision=manifest["revision"])
             files, failures = client.download(pending, manifest, self.root / "audio" / "acb")
         else:
             source = Path(self.config["source_acb"])
             if not source.is_dir():
                 raise FileNotFoundError(source)
-            files = sorted(source.iterdir())
+            files = sorted(path for path in source.iterdir() if wanted(path.name))
         added = 0
-        for acb in files:
-            if not acb.is_file() or not VOICE_PATTERN.fullmatch(acb.name):
-                continue
-            voice_id = acb.stem
-            if voice_id in indexed:
-                continue
-            target = self.root / "audio" / "acb" / acb.name
-            if not target.exists():
-                shutil.copy2(acb, target)
-            match = CHARACTER_PATTERN.match(voice_id)
-            code = match[1] if match else ""
+        def register(voice_id, missing=False):
+            nonlocal added
+            codes = targets[voice_id][1] if targets else ()
+            code = voice_character(voice_id, codes, names)
             row = {"voiceAssetId": voice_id, "characterCode": code,
-                   "speaker": names.get(code, ""), "acb": f"audio\\acb\\{acb.name}",
-                   "wav": f"audio\\wav\\{voice_id}.wav", "ja": "", "zh": ""}
+                   "speaker": names.get(code, code), "scenes": collection_scenes(targets, voice_id),
+                   "acb": f"audio\\acb\\{voice_id}.acb", "wav": f"audio\\wav\\{voice_id}.wav",
+                   "ja": "", "zh": ""}
+            if missing:
+                row["audio_missing"] = True
             self.voices.append(row)
             indexed[voice_id] = row
             added += 1
+
+        for acb in files:
+            if not acb.is_file() or not collection_scenes(targets, acb.stem):
+                continue
+            voice_id = acb.stem
+            target = self.root / "audio" / "acb" / acb.name
+            if not target.exists():
+                shutil.copy2(acb, target)
+            if voice_id not in indexed:
+                register(voice_id)
+            elif indexed[voice_id].pop("audio_missing", False):
+                updated += 1
+        # Show unavailable IDs in the workbench. A later manifest can fill them in-place.
+        for cue in sorted(set(targets or ()) - indexed.keys()):
+            register(cue, missing=True)
         template_path = self.root / "data" / "subtitle_ui.json"
         if not template_path.exists():
             previous = read_json(Path(self.config["subtitle_template"]), {})
@@ -282,9 +354,10 @@ class Pipeline:
             }
             write_json(self.root / "data" / "previous_user_subtitles.json",
                        [row for row in previous.get("subtitles", []) if row["voiceAssetId"] in legacy_ids])
-        if added:
+        if added or updated:
             self.save()
-        event("collected", new=added, total=len(self.voices))
+        event("collected", new=added, updated=updated, total=len(self.voices),
+              waiting_audio=sum(bool(row.get("audio_missing")) for row in self.voices))
         if failures:
             raise RuntimeError(f"{len(failures)} 个 ACB 下载失败；成功文件已收录，下次第 1 步只补缺失 ID")
 
@@ -292,6 +365,8 @@ class Pipeline:
         tool = self.root / "tools" / "vgmstream-win64" / "vgmstream-cli.exe"
         reused = converted = 0
         for row in self.selected(only, limit):
+            if row.get("audio_missing"):
+                continue
             wav = self.root / row["wav"]
             if not wav.exists():
                 previous_wav = Path(self.config["reuse_wav"]) / wav.name
@@ -321,7 +396,14 @@ class Pipeline:
             row = by_id.get(result["voiceAssetId"])
             if row is None:
                 continue
-            if row.get("ja_origin", "").startswith("manual"):
+            if row.get("reviewed") or row.get("ja_origin", "").startswith("manual"):
+                continue
+            # A laugh may be the entire clip. Retain it as a reviewable event
+            # instead of inventing speech or retrying the same clip indefinitely.
+            if (result.get("error") == "empty_transcript" and row.get("ja", "") in ("", "（笑）")
+                    and laughter_only(result.get("raw", ""))):
+                row.update(ja="（笑）", ja_origin="asr", asr_model=result.get("model", ""),
+                           asr_error="", asr_review=["laughter_only"])
                 continue
             row["asr_error"] = result.get("error", "")
             if repeated_transcript(result.get("text", "")):
@@ -338,7 +420,8 @@ class Pipeline:
 
     def asr(self, only=None, limit=0, redo=False):
         self.refresh_asr()
-        pending = [row for row in self.selected(only) if redo or not row.get("ja") or row.get("asr_error")]
+        pending = [row for row in self.selected(only) if not row.get("audio_missing") and
+                   (redo or (not row.get("reviewed") and (not row.get("ja") or row.get("asr_error"))))]
         pending.sort(key=lambda row: (audio_info(self.root / row["wav"])["duration"], row["voiceAssetId"]))
         if limit:
             pending = pending[:limit]
@@ -439,7 +522,10 @@ class Pipeline:
                 text, plain = clean_text(raw, segments)
                 truncated = len(generated) >= tokens and not (set(generated[-1:]) & eos_ids)
                 review = []
-                if text and re.search(r"[\u4e00-\u9fff]", text) and not re.search(r"[\u3040-\u30ff]", text):
+                if not text and laughter_only(raw):
+                    text = "（笑）"
+                    review.append("laughter_only")
+                elif text and re.search(r"[\u4e00-\u9fff]", text) and not re.search(r"[\u3040-\u30ff]", text):
                     review.append("no_japanese_kana")
                 item = {"voiceAssetId": row["voiceAssetId"], "text": text, "raw": raw,
                         "segments": [asdict(segment) for segment in segments], "model": str(model_path),
@@ -483,7 +569,7 @@ class Pipeline:
                 batch = pending[offset:offset + size]
                 results = safe_infer(batch, self.config["asr_max_tokens"], prompt)
                 for row, result in zip(batch, results):
-                    if result.get("error") or result["review"]:
+                    if result.get("error") or "no_japanese_kana" in result["review"]:
                         output_file.write(json.dumps(result, ensure_ascii=False) + "\n")
                         output_file.flush()
                         event("asr_retry", voiceAssetId=row["voiceAssetId"], reason=result.get("error") or result["review"])
@@ -568,17 +654,24 @@ class Pipeline:
         by_id = {row["voiceAssetId"]: row for row in self.voices}
         if len(by_id) != len(self.voices):
             raise ValueError("Duplicate voiceAssetId in catalog")
-        if len({row["voiceAssetId"] for row in self.voices if row.get("zh")}) != len(self.voices):
-            raise ValueError("Untranslated voices remain; run status to inspect them")
+        ready = {cue: row["zh"] for cue, row in by_id.items() if row.get("zh", "").strip()}
+        target = self.root / "exports" / "home_voice_subtitles.json"
+        if not ready:
+            raise ValueError("没有可导出的中文，保留原有字幕")
+        previous = read_json(target, {}).get("subtitles", [])
+        previous_ids = set(previous) if isinstance(previous, dict) else {item["voiceAssetId"] for item in previous}
+        if previous_ids - ready.keys():
+            raise ValueError("已有字幕的译文缺失，保留原有字幕，请先检查待翻译条目")
         config = subtitle_ui_config(read_json(self.root / "data" / "subtitle_ui.json", {}))
-        config["subtitles"] = [{"voiceAssetId": row["voiceAssetId"], "text": row["zh"]} for row in self.voices]
-        write_json(self.root / "exports" / "home_voice_subtitles.json", config)
+        config["subtitles"] = [{"voiceAssetId": cue, "text": text} for cue, text in ready.items()]
+        write_json(target, config)
         write_json(self.root / "exports" / "home_voice_bilingual.json",
                    [{"voiceAssetId": row["voiceAssetId"], "speaker": row["speaker"],
                      "ja": row["ja"], "zh": row["zh"]} for row in self.voices])
         write_bilingual_csv(self.root / "exports" / "home_voice_bilingual.csv", self.voices)
         self.save()
-        event("exported", subtitles=len(self.voices), target=str(self.root / "exports"))
+        event("exported", subtitles=len(ready), untranslated=len(self.voices) - len(ready),
+              target=str(self.root / "exports"))
 
     def clear_translations(self, only):
         if not only:
@@ -629,14 +722,16 @@ class Pipeline:
         self.refresh_asr()
         source = Path(self.config.get("source_acb", ""))
         remote = self.config.get("source_mode", "local") == "octo"
-        known = {row["voiceAssetId"] for row in self.voices}
+        known = {row["voiceAssetId"] for row in self.voices if not row.get("audio_missing")}
+        targets = collection_targets(self.config, self.root) if not remote and source.is_dir() else None
         new_ids = sorted(path.stem for path in source.iterdir()
-                         if path.is_file() and VOICE_PATTERN.fullmatch(path.name) and path.stem not in known) if not remote and source.is_dir() else []
+                         if path.suffix == ".acb" and path.stem not in known and collection_scenes(targets, path.stem)
+                         and path.is_file()) if not remote and source.is_dir() else []
         return {"total": len(self.voices), "new_ids": [] if remote else new_ids,
                 "source_available": remote or source.is_dir(), "source_mode": "octo" if remote else "local",
                 "missing_acb": [row["voiceAssetId"] for row in self.voices if not (self.root / row["acb"]).is_file()],
-                "missing_wav": [row["voiceAssetId"] for row in self.voices if not (self.root / row["wav"]).is_file()],
-                "pending_asr": [row["voiceAssetId"] for row in self.voices if not row.get("ja") or row.get("asr_error")],
+                "missing_wav": [row["voiceAssetId"] for row in self.voices if not row.get("audio_missing") and not (self.root / row["wav"]).is_file()],
+                "pending_asr": [row["voiceAssetId"] for row in self.voices if not row.get("audio_missing") and (not row.get("ja") or row.get("asr_error"))],
                 "pending_translation": [row["voiceAssetId"] for row in self.voices if row.get("ja") and not row.get("zh")],
                 "asr_errors": [row["voiceAssetId"] for row in self.voices if row.get("asr_error")],
                 "review": [row["voiceAssetId"] for row in self.voices if row.get("asr_review")]}
