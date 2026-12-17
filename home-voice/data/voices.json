@@ -35640,7 +35640,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-jsna-3-021_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-jsna-3-021_home_cmmn-01.wav",
     "ja": "あなたの作ったレガリアで、世界へ挑んでくるわ。",
-    "zh": "我会用你制作的雷加利亚，去挑战世界。",
+    "zh": "我会用你制作的王权象征，\n去挑战世界。",
     "wav_source": "vgmstream",
     "duration": 4.1481875,
     "sample_rate": 48000,
@@ -35650,11 +35650,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine",
+    "zh_origin": "manual_viewer",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:44:19.818Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-jsna-3-021_home_cmmn-02",
