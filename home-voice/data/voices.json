@@ -60410,7 +60410,7 @@
     "acb": "audio\\acb\\sud_vo_system_dear_kcna_037-02.acb",
     "wav": "audio\\wav\\sud_vo_system_dear_kcna_037-02.wav",
     "ja": "学園の底辺にいた私が今やプリマステラですわ！",
-    "zh": "曾经在学园最底层的本人如今也是Prima Stella了哇！",
+    "zh": "曾经吊车尾的我，\n如今已是启明星了哇！",
     "wav_source": "vgmstream",
     "duration": 4.936375,
     "sample_rate": 48000,
@@ -60420,8 +60420,9 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T20:03:23.789Z"
   },
   {
     "voiceAssetId": "sud_vo_system_dear_kcna_037-03",
