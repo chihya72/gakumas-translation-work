@@ -28487,7 +28487,9 @@
     "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:50:46.742Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-09",
