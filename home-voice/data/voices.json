@@ -27846,7 +27846,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-13.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-13.wav",
     "ja": "ふふふ\nあれだけ言い合ったのは久しぶりね",
-    "zh": "呵呵呵\n好久没那样和你斗嘴了呢。",
+    "zh": "呵呵呵……像那样和人争辩，\n真是好久没有过了呢。",
     "wav_source": "reused",
     "duration": 4.116708333333333,
     "sample_rate": 48000,
@@ -27855,11 +27855,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:21:02.331Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-14",
