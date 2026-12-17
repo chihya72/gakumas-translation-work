@@ -28682,7 +28682,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_transition-17.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_transition-17.wav",
     "ja": "そろそろ、当格を表す生徒が出てくるころね。",
-    "zh": "差不多该有学生崭露头角了。",
+    "zh": "差不多该有学生崭露头角了呢。",
     "wav_source": "reused",
     "duration": 4.044770833333334,
     "sample_rate": 48000,
@@ -28691,10 +28691,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T19:27:59.557Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_transition-18",
