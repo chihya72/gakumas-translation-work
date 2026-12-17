@@ -37729,7 +37729,9 @@
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
     "translation_model": "deepseek-v4-pro",
-    "zh_origin": "machine"
+    "zh_origin": "machine",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T17:43:16.965Z"
   },
   {
     "voiceAssetId": "sud_vo_general_part_fktn_021",
