@@ -27726,7 +27726,7 @@
     "acb": "audio\\acb\\sud_vo_system_jsna_home_cmmn-08.acb",
     "wav": "audio\\wav\\sud_vo_system_jsna_home_cmmn-08.wav",
     "ja": "もっと厳しいレッスンでもいいわよ",
-    "zh": "再严格些的训练也可以哦。",
+    "zh": "就算是更加严苛的训练也没问题。",
     "wav_source": "reused",
     "duration": 2.293375,
     "sample_rate": 48000,
@@ -27735,11 +27735,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-17T18:05:15.525Z"
   },
   {
     "voiceAssetId": "sud_vo_system_jsna_home_cmmn-09",
