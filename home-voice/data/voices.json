@@ -393,7 +393,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-16.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-16.wav",
     "ja": "可愛いとかっこいいって本当に両立できるんですね",
-    "zh": "可爱和帅气真的能并存呢。",
+    "zh": "可爱和帅气，原来是真的\n可以兼具的啊。",
     "wav_source": "reused",
     "duration": 4.188833333333333,
     "sample_rate": 48000,
@@ -402,11 +402,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T15:57:23.269Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-17",
