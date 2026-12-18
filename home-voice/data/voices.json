@@ -104,7 +104,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-04.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-04.wav",
     "ja": "かっこいい王子様は僕の憧れなんです。",
-    "zh": "帅气的王子一直是我的憧憬。",
+    "zh": "帅气的王子是我一直憧憬的模样。",
     "wav_source": "reused",
     "duration": 3.6561041666666667,
     "sample_rate": 48000,
@@ -115,7 +115,7 @@
     "asr_review": [],
     "zh_origin": "manual_viewer",
     "reviewed": true,
-    "reviewed_at": "2026-10-09T18:11:36.814Z",
+    "reviewed_at": "2026-12-18T12:06:21.514Z",
     "scenes": [
       "home",
       "dearness"
