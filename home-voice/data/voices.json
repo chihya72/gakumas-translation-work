@@ -675,7 +675,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-28.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-28.wav",
     "ja": "これからも変わり続ける僕は、そばで見ていてくださいね。",
-    "zh": "今后也会不断改变的我，请你在身边看着我吧。",
+    "zh": "也请你继续在我身边，\n看着不断改变的我哦。",
     "wav_source": "reused",
     "duration": 4.4275625,
     "sample_rate": 48000,
@@ -684,11 +684,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T17:08:08.076Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-29",
