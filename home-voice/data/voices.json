@@ -627,7 +627,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-26.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-26.wav",
     "ja": "ありがとう。僕の中の一番星の光を見つけてくれて。",
-    "zh": "谢谢。谢谢你发现了我心中启明星的光芒。",
+    "zh": "谢谢你，找到了我身上\n这份启明星的光彩。",
     "wav_source": "reused",
     "duration": 6.0735,
     "sample_rate": 48000,
@@ -636,11 +636,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T17:01:28.656Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-27",
