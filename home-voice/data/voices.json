@@ -745,7 +745,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_touch-01.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_touch-01.wav",
     "ja": "こら、そんなにしつこいと僕でも怒りますからね",
-    "zh": "喂，再这么纠缠的话，就算我也会生气的哦。",
+    "zh": "喂，再这么一直缠着，\n就算是我也要生气了哦。",
     "wav_source": "reused",
     "duration": 4.1800625,
     "sample_rate": 48000,
@@ -754,11 +754,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T17:50:58.405Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_touch-02",
