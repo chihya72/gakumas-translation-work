@@ -369,7 +369,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-15.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-15.wav",
     "ja": "これからは堂々と甘いものを食べられます。",
-    "zh": "从今往后就能堂堂正正地吃甜食了。",
+    "zh": "以后我就能光明正大地吃甜食了。",
     "wav_source": "reused",
     "duration": 3.3357083333333333,
     "sample_rate": 48000,
@@ -378,11 +378,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T15:53:01.334Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-16",
