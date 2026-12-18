@@ -177,7 +177,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-07.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-07.wav",
     "ja": "昨日相談してくれた子の様子、見てこようかな。",
-    "zh": "昨天找我商量过的那个孩子的样子，我去看看吧。",
+    "zh": "我去看一看昨天来找我商量过事情\n的那孩子的近况吧。",
     "wav_source": "reused",
     "duration": 3.7415208333333334,
     "sample_rate": 48000,
@@ -186,11 +186,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T13:29:20.381Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-08",
