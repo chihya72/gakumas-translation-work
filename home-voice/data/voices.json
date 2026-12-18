@@ -769,7 +769,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_touch-02.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_touch-02.wav",
     "ja": "そ、そんなにちっと見ないでください。",
-    "zh": "别、别那么一直盯着我看。",
+    "zh": "不、不要那样盯着我看啦……",
     "wav_source": "reused",
     "duration": 3.2303125,
     "sample_rate": 48000,
@@ -778,11 +778,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T17:51:49.303Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-01",
