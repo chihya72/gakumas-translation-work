@@ -604,7 +604,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-25.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-25.wav",
     "ja": "誰に何と言われようと、僕にはなりたい姿があるんです。",
-    "zh": "不管别人怎么说，我都有想成为的样子。",
+    "zh": "不管别人怎么说，\n我都有自己想成为的样子。",
     "wav_source": "reused",
     "duration": 4.418458333333334,
     "sample_rate": 48000,
@@ -613,10 +613,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T16:59:12.577Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-26",
