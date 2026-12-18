@@ -722,7 +722,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-30.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-30.wav",
     "ja": "プロデューサーも4時に起きて、僕と一緒に走りに行きませんか？",
-    "zh": "制作人也4点起床，和我一起去跑步吗？",
+    "zh": "制作人要不要也4点起床，\n和我一起去跑步呢？",
     "wav_source": "reused",
     "duration": 4.243166666666666,
     "sample_rate": 48000,
@@ -731,10 +731,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T17:49:35.407Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_touch-01",
