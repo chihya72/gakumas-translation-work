@@ -153,7 +153,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-06.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-06.wav",
     "ja": "格闘技を嗜む者として、技を重んじる心は忘れません。",
-    "zh": "作为修习格斗技的人，我不会忘记重视招式的心。",
+    "zh": "作为修习格斗技的人，\n我不会忘记重视技艺的本心。",
     "wav_source": "reused",
     "duration": 4.390916666666667,
     "sample_rate": 48000,
@@ -162,11 +162,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T12:10:54.783Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-07",
