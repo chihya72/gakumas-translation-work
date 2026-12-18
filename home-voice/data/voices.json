@@ -201,7 +201,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-08.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-08.wav",
     "ja": "寮内トラブルをいさめるのも寮長の仕事なんですよ。",
-    "zh": "制止宿舍内的纠纷也是宿舍长的工作哦。",
+    "zh": "调解宿舍里的矛盾，\n也是宿舍长的职责哦。",
     "wav_source": "reused",
     "duration": 4.1084375,
     "sample_rate": 48000,
@@ -210,11 +210,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T15:04:51.742Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-09",
