@@ -297,7 +297,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-12.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-12.wav",
     "ja": "無敵の王子様系アイドル、まさに理想の姿です！",
-    "zh": "无敌的王子系偶像，正是理想的姿态！",
+    "zh": "无敌的王子系偶像，\n正是我理想中的模样！",
     "wav_source": "reused",
     "duration": 4.342875,
     "sample_rate": 48000,
@@ -306,11 +306,13 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home",
       "dearness"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-18T15:35:43.276Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_cmmn-13",
