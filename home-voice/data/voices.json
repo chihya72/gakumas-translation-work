@@ -30,7 +30,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-01.wav",
     "ja": "プロデューサーも、\n困ったら僕を頼ってくださいね。",
-    "zh": "制作人你也一样，\n遇到困难时就来依靠我吧。",
+    "zh": "制作人要是遇上麻烦，\n也尽管依靠我吧。",
     "wav_source": "reused",
     "duration": 3.7800625,
     "sample_rate": 48000,
@@ -42,7 +42,7 @@
     "ja_origin": "manual_viewer",
     "zh_origin": "manual_viewer",
     "reviewed": true,
-    "reviewed_at": "2026-10-09T18:06:40.972Z",
+    "reviewed_at": "2026-12-18T11:59:25.299Z",
     "scenes": [
       "home",
       "dearness"
