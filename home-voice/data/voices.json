@@ -55,7 +55,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_cmmn-02.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_cmmn-02.wav",
     "ja": "ふーん、近くで舞台があるんだ。\n行ってこようかな。",
-    "zh": "哦——，附近有舞台演出啊。\n我们去看看吧。",
+    "zh": "哦——，附近有舞台演出啊。\n要不要去看看呢。",
     "wav_source": "reused",
     "duration": 4.3080625,
     "sample_rate": 48000,
@@ -67,7 +67,7 @@
     "ja_origin": "manual_viewer",
     "zh_origin": "manual_viewer",
     "reviewed": true,
-    "reviewed_at": "2026-10-09T18:07:42.504Z",
+    "reviewed_at": "2026-12-18T12:01:07.701Z",
     "scenes": [
       "home",
       "dearness"
