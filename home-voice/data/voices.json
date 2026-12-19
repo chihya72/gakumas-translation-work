@@ -1024,7 +1024,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_transition-11.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_transition-11.wav",
     "ja": "ふふふ\nたまにはいたずらもいいかもしれませんね",
-    "zh": "呵呵呵\n偶尔恶作剧一下说不定也不错呢。",
+    "zh": "呵呵呵……偶尔恶作剧一下\n说不定也不错呢。",
     "wav_source": "reused",
     "duration": 4.7725,
     "sample_rate": 48000,
@@ -1033,10 +1033,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T08:12:10.895Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-12",
