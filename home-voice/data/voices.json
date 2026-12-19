@@ -862,7 +862,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_transition-04.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_transition-04.wav",
     "ja": "今日の午後は実技が集中してて\n楽しみです",
-    "zh": "今天下午实训课排得很集中，\n我很期待。",
+    "zh": "今天下午全是实训，\n呵呵，我很期待。",
     "wav_source": "reused",
     "duration": 4.732875,
     "sample_rate": 48000,
@@ -871,10 +871,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T05:51:07.874Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-05",
