@@ -1162,7 +1162,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_transition-17.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_transition-17.wav",
     "ja": "そろそろジャケットは厚そうですね。",
-    "zh": "眼看这个季节，\n穿外套就嫌厚了呢。",
+    "zh": "差不多到了嫌外套太厚\n的季节了呢。",
     "wav_source": "reused",
     "duration": 2.7314375,
     "sample_rate": 48000,
@@ -1176,7 +1176,7 @@
     ],
     "zh_origin": "manual_viewer",
     "reviewed": true,
-    "reviewed_at": "2026-12-19T10:26:49.296Z"
+    "reviewed_at": "2026-12-19T16:51:44.033Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-18",
