@@ -2545,7 +2545,7 @@
     "acb": "audio\\acb\\sud_vo_system_cidol-amao-3-000_home_cmmn-01.acb",
     "wav": "audio\\wav\\sud_vo_system_cidol-amao-3-000_home_cmmn-01.wav",
     "ja": "みんなが支えてくれるから、蛍石みたいに光れるんです。",
-    "zh": "正因为有大家支持，我才能像萤石一样发光。",
+    "zh": "正因为有大家支持，\n我才能像萤石一样发光。",
     "wav_source": "reused",
     "duration": 4.032125,
     "sample_rate": 48000,
@@ -2554,10 +2554,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T18:26:48.678Z"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-amao-3-000_home_cmmn-02",

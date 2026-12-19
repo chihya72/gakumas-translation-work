@@ -681,7 +681,7 @@
     "voiceAssetId": "sud_vo_system_cidol-amao-3-000_home_cmmn-01",
     "speaker": "麻央",
     "ja": "みんなが支えてくれるから、蛍石みたいに光れるんです。",
-    "zh": "正因为有大家支持，我才能像萤石一样发光。"
+    "zh": "正因为有大家支持，\n我才能像萤石一样发光。"
   },
   {
     "voiceAssetId": "sud_vo_system_cidol-amao-3-000_home_cmmn-02",
