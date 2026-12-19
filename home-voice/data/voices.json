@@ -1139,7 +1139,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_transition-16.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_transition-16.wav",
     "ja": "夜桜を見れるのは、見回りを任されたものの特権ですね。",
-    "zh": "能看到夜樱，是受命巡逻之人的特权呢。",
+    "zh": "能看到夜樱，是受命巡逻巡查的人\n才有的特权呢。",
     "wav_source": "reused",
     "duration": 4.498020833333333,
     "sample_rate": 48000,
@@ -1148,10 +1148,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T09:02:01.405Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-17",
