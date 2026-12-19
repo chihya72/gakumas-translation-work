@@ -990,7 +990,9 @@
     "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T08:01:42.886Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-10",
