@@ -1001,7 +1001,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_transition-10.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_transition-10.wav",
     "ja": "バレンタインはいつもいただいてばかりですね。たまには誰かにあげてみたいかな。",
-    "zh": "情人节我总是在收巧克力呢。偶尔也想试着送给别人看看呢。",
+    "zh": "情人节我总是在收巧克力呢。\n偶尔也想试着送给别人看看呢。",
     "wav_source": "reused",
     "duration": 5.460375,
     "sample_rate": 48000,
@@ -1010,10 +1010,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T08:09:35.465Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-11",
