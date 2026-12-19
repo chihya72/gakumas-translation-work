@@ -2,7 +2,7 @@
 
 Windows 本地气泡语音处理仓库：收录 ACB、复用或转换 WAV、通过 OpenMOSS 转写日语，再复用既有翻译引擎生成简体中文字幕。
 
-本项目已完整合入 `chihya72/gakumas-translation-work` 的 `home-voice/`。原语音仓库的提交历史、人工校对状态和处理资料保留；viewer 与剧情工作台共用工作仓库权限，语音每次“完成校对”独立生成一个 commit。
+本项目已完整合入 `chihya72/gakumas-translation-work` 的 `home-voice/`。原语音仓库的提交历史、人工校对状态和处理资料保留；viewer 与剧情工作台共用工作仓库权限，网页可一次提交多条校对结果，每批生成一个 commit。
 
 ## 使用
 
@@ -110,7 +110,7 @@ python -m pip install -r resource-requirements.txt
 - `data\previous_user_subtitles.json`：单独保留旧任务的四条用户已有文本；新项目仍对全部音频重新识别。游戏中的现有字幕不修改。
 - `translation\input`、`output`：现有引擎兼容的 CSV，保留完整语音 ID。
 - `exports\home_voice_bilingual.json`、`.csv`：日中对照数据。CSV 每条语音占一行，日中字段使用字面量 `\n`，不含字段内部的实际换行；导入时还原换行。JSON 保留实际换行的语义。
-- `exports\home_voice_subtitles.json`：新版气泡布局和 `subtitles` 数组，text 为简体中文。布局使用 `leftOffset: 40`、`minBubbleWidth: 296`、`bubbleWidth: 520`、`textPadding: [40, 40]`，移除旧 `screenRect`；enabled、showCueWhenMissing、fontSize 保留本地 UI 配置，缺失时默认 true、false、32。viewer“完成校对”与 `run.py --tool export`使用相同格式。
+- `exports\home_voice_subtitles.json`：新版气泡布局和 `subtitles` 数组，text 为简体中文。布局使用 `leftOffset: 40`、`minBubbleWidth: 296`、`bubbleWidth: 520`、`textPadding: [40, 40]`，移除旧 `screenRect`；enabled、showCueWhenMissing、fontSize 保留本地 UI 配置，缺失时默认 true、false、32。viewer 单条和批量提交均与 `run.py --tool export` 使用相同格式。
 
 外部依赖路径在 `config.json` 中配置。OpenMOSS 复用已有独立 Python、CUDA/BF16 模型和缓存，不复制模型。翻译直接加载 GakumasPreTranslation 的 `.env`、API 实现、模型、角色卡、术语表和只读翻译记忆，不复制密钥，不修改该仓库。按主表角色码读取说话人，主页语音使用独立 home_voice 分类，不注入连续剧情上下文。
 
@@ -128,7 +128,11 @@ ASR 在生成的完整片段结束时间达到 WAV 实测时长时停止，允�
 
 高级维护中的“指定语音重跑、导入导出校对 CSV”可按完整 voiceAssetId、角色码、`@ID列表文件` 或 `*` 选择范围。导出 `exports\home_voice_review.csv`，修改 ja/zh 后再导入。修改日文而不修改中文时，清空对应旧中文；同时填写的新中文会保留。导入先检查所有 ID 和字段，再整体应用。之后可用 `--tool translate` 补齐中文，`--tool export` 导出。
 
-`D:\GIT\gakumas-viewer` 已接入“气泡语音”页，上线后自动从 `chihya72/gakumas-translation-work` 的 `main` 分支下 `home-voice/` 读取数据，用 vgmstream WebAssembly 在浏览器中按需解码 ACB。默认显示未翻译队列，包含仍待音源、待识别或待复核的缺中文记录。可按场景、角色、状态、ID 或台词组合筛选。场景统计基于仓库数据，浏览器草稿不计入已翻译进度。气泡示意优先显示中文，无中文时使用日文，可切换共用场景及日程星标。实际布局由插件读取游戏控件计算。日中编辑自动暂存草稿，使用 viewer 原有 GitHub 登录后点击“完成校对”，只保存本条文本并标记为已校对，在工作仓库生成一个 commit。原稿区与仓库内 CSV 显示字面量 `\n`，输入框显示实际换行。页面没有目录选择和导入导出按钮；本地 CSV 维护仍使用 run.py 高级维护中的“指定语音重跑、导入导出校对 CSV”。WAV 只在浏览器内存或本地识别目录中存在，不进 GitHub。
+`D:\GIT\gakumas-viewer` 已接入“气泡语音”页，上线后自动从 `chihya72/gakumas-translation-work` 的 `main` 分支下 `home-voice/` 读取数据，用 vgmstream WebAssembly 在浏览器中按需解码 ACB。默认显示未翻译队列，包含仍待音源、待识别或待复核的缺中文记录。可按场景、角色、状态、ID 或台词组合筛选。场景统计基于仓库数据，浏览器草稿不计入已翻译进度。气泡示意优先显示中文，无中文时使用日文，可切换共用场景及日程星标。实际布局由插件读取游戏控件计算。原稿区与仓库内 CSV 显示字面量 `\n`，输入框显示实际换行。页面没有目录选择和导入导出按钮；本地 CSV 维护仍使用 run.py 高级维护中的“指定语音重跑、导入导出校对 CSV”。WAV 只在浏览器内存或本地识别目录中存在，不进 GitHub。
+
+连续校对时，填好日文和中文，点击“加入待提交并下一条”或在文本框按 `Ctrl + Enter`。草稿和待提交清单保存在当前浏览器，切换筛选、翻页和刷新后仍可继续。登录 GitHub 后点“批量提交”，一次提交清单中所有可提交的语音。普通草稿不会提交。编辑已加入的语音会把它改回草稿，需要重新加入。也可点“仅提交本条”。
+
+提交期间可以继续编辑其他语音。新加入的条目留给下一批。同一条语音的日文或中文已被他人改动时，本次提交会停止并保留草稿。可在清单中核对仓库版本，也可以先点“批量提交”保存其余无冲突条目。
 
 viewer 保存的人工日文标记为 `manual_viewer`，CSV 导入标记为 `manual_csv`，普通增量流程保留人工稿。识别期间总表若发生外部校对，保留该修改，原始识别结果仍写入日志供复核。
 
