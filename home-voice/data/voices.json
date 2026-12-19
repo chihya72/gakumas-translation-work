@@ -1070,7 +1070,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_transition-13.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_transition-13.wav",
     "ja": "今年ももう終わりですね。\n一年間ありがとうございました。",
-    "zh": "今年也快结束了呢。\n这一年非常感谢。",
+    "zh": "今年也快结束了呢。\n这一年非常感谢您。",
     "wav_source": "reused",
     "duration": 5.409729166666667,
     "sample_rate": 48000,
@@ -1079,10 +1079,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T08:20:08.623Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-14",
