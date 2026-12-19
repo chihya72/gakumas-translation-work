@@ -1185,7 +1185,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_transition-18.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_transition-18.wav",
     "ja": "霊感タオルか。応急処置にも使えそうだな。",
-    "zh": "冷感毛巾啊。好像也能用来应急处理呢。",
+    "zh": "冷感毛巾啊……\n好像也能用来应急处理呢。",
     "wav_source": "reused",
     "duration": 4.069520833333334,
     "sample_rate": 48000,
@@ -1194,10 +1194,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T17:20:51.073Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-19",
