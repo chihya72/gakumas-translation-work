@@ -931,7 +931,7 @@
     "acb": "audio\\acb\\sud_vo_system_amao_home_transition-07.acb",
     "wav": "audio\\wav\\sud_vo_system_amao_home_transition-07.wav",
     "ja": "ふう、さすがに疲れましたね。プロデューサーもお疲れ様です。",
-    "zh": "呼，确实有点累了呢。制作人也辛苦了。",
+    "zh": "呼，确实有点累了呢。\n制作人也辛苦了。",
     "wav_source": "reused",
     "duration": 5.1591458333333335,
     "sample_rate": 48000,
@@ -940,10 +940,12 @@
     "asr_error": "",
     "asr_model": "D:\\GIT\\MOSS-Transcribe-Diarize\\pretrained\\moss-transcribe-diarize",
     "asr_review": [],
-    "translation_model": "deepseek-v4-pro",
     "scenes": [
       "home"
-    ]
+    ],
+    "zh_origin": "manual_viewer",
+    "reviewed": true,
+    "reviewed_at": "2026-12-19T07:55:17.173Z"
   },
   {
     "voiceAssetId": "sud_vo_system_amao_home_transition-08",
