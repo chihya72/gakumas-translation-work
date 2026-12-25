@@ -139,6 +139,7 @@
   "adv_event_refine_setup-c.txt": "./ai_csv/adv/event/refine/setup-c.csv",
   "adv_event_refine_setup-d.txt": "./ai_csv/adv/event/refine/setup-d.csv",
   "adv_event_032_main-03.txt": "./ai_csv/adv/event/032/main-03.csv",
+  "adv_event_032_main-04.txt": "./ai_csv/adv/event/032/main-04.csv",
   "adv_event_032_main-02.txt": "./ai_csv/adv/event/032/main-02.csv",
   "adv_event_032_main-01.txt": "./ai_csv/adv/event/032/main-01.csv",
   "adv_pgrowth_001_hkne_01.txt": "./ai_csv/adv/pgrowth/001/hkne/01.csv",
