@@ -94567,5 +94567,557 @@
     "ja": "",
     "zh": "",
     "audio_missing": true
+  },
+  {
+    "voiceAssetId": "sud_vo_system_amao-cstm-0196_01",
+    "characterCode": "amao",
+    "speaker": "麻央",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_amao-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_amao-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_amao-cstm-0196_02",
+    "characterCode": "amao",
+    "speaker": "麻央",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_amao-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_amao-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_atbm-cstm-0196_01",
+    "characterCode": "atbm",
+    "speaker": "燕",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_atbm-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_atbm-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_atbm-cstm-0196_02",
+    "characterCode": "atbm",
+    "speaker": "燕",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_atbm-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_atbm-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-fktn-3-018_home_cmmn-01",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "home"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-fktn-3-018_home_cmmn-01.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-fktn-3-018_home_cmmn-01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-fktn-3-018_home_cmmn-02",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "home"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-fktn-3-018_home_cmmn-02.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-fktn-3-018_home_cmmn-02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-fktn-3-018_home_cmmn-03",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "home"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-fktn-3-018_home_cmmn-03.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-fktn-3-018_home_cmmn-03.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-fktn-3-018_produce_schedule-01",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "schedule"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-fktn-3-018_produce_schedule-01.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-fktn-3-018_produce_schedule-01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-fktn-3-018_produce_schedule-02",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "schedule"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-fktn-3-018_produce_schedule-02.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-fktn-3-018_produce_schedule-02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-fktn-3-018_produce_schedule-03",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "schedule"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-fktn-3-018_produce_schedule-03.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-fktn-3-018_produce_schedule-03.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-fktn-3-018_produce_schedule-04",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "schedule"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-fktn-3-018_produce_schedule-04.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-fktn-3-018_produce_schedule-04.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-hume-3-020_home_cmmn-01",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "home"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-hume-3-020_home_cmmn-01.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-hume-3-020_home_cmmn-01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-hume-3-020_home_cmmn-02",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "home"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-hume-3-020_home_cmmn-02.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-hume-3-020_home_cmmn-02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-hume-3-020_home_cmmn-03",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "home"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-hume-3-020_home_cmmn-03.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-hume-3-020_home_cmmn-03.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-hume-3-020_produce_schedule-01",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "schedule"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-hume-3-020_produce_schedule-01.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-hume-3-020_produce_schedule-01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-hume-3-020_produce_schedule-02",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "schedule"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-hume-3-020_produce_schedule-02.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-hume-3-020_produce_schedule-02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-hume-3-020_produce_schedule-03",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "schedule"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-hume-3-020_produce_schedule-03.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-hume-3-020_produce_schedule-03.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_cidol-hume-3-020_produce_schedule-04",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "schedule"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_cidol-hume-3-020_produce_schedule-04.acb",
+    "wav": "audio\\wav\\sud_vo_system_cidol-hume-3-020_produce_schedule-04.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_fktn-cstm-0136_01",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_fktn-cstm-0136_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_fktn-cstm-0136_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_fktn-cstm-0136_02",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_fktn-cstm-0136_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_fktn-cstm-0136_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_fktn-cstm-0196_01",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_fktn-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_fktn-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_fktn-cstm-0196_02",
+    "characterCode": "fktn",
+    "speaker": "ことね",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_fktn-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_fktn-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hkne-cstm-0196_01",
+    "characterCode": "hkne",
+    "speaker": "香名江",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hkne-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_hkne-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hkne-cstm-0196_02",
+    "characterCode": "hkne",
+    "speaker": "香名江",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hkne-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_hkne-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hmsz-cstm-0196_01",
+    "characterCode": "hmsz",
+    "speaker": "美鈴",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hmsz-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_hmsz-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hmsz-cstm-0196_02",
+    "characterCode": "hmsz",
+    "speaker": "美鈴",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hmsz-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_hmsz-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hrnm-cstm-0196_01",
+    "characterCode": "hrnm",
+    "speaker": "莉波",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hrnm-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_hrnm-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hrnm-cstm-0196_02",
+    "characterCode": "hrnm",
+    "speaker": "莉波",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hrnm-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_hrnm-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hski-cstm-0196_01",
+    "characterCode": "hski",
+    "speaker": "咲季",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hski-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_hski-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hski-cstm-0196_02",
+    "characterCode": "hski",
+    "speaker": "咲季",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hski-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_hski-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hume-cstm-0136_01",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hume-cstm-0136_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_hume-cstm-0136_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hume-cstm-0136_02",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hume-cstm-0136_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_hume-cstm-0136_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hume-cstm-0196_01",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hume-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_hume-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_hume-cstm-0196_02",
+    "characterCode": "hume",
+    "speaker": "佑芽",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_hume-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_hume-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_jsna-cstm-0196_01",
+    "characterCode": "jsna",
+    "speaker": "星南",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_jsna-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_jsna-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_jsna-cstm-0196_02",
+    "characterCode": "jsna",
+    "speaker": "星南",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_jsna-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_jsna-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_kcna-cstm-0196_01",
+    "characterCode": "kcna",
+    "speaker": "千奈",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_kcna-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_kcna-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_kcna-cstm-0196_02",
+    "characterCode": "kcna",
+    "speaker": "千奈",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_kcna-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_kcna-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_kllj-cstm-0196_01",
+    "characterCode": "kllj",
+    "speaker": "リーリヤ",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_kllj-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_kllj-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_kllj-cstm-0196_02",
+    "characterCode": "kllj",
+    "speaker": "リーリヤ",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_kllj-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_kllj-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_shro-cstm-0196_01",
+    "characterCode": "shro",
+    "speaker": "広",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_shro-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_shro-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_shro-cstm-0196_02",
+    "characterCode": "shro",
+    "speaker": "広",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_shro-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_shro-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_ssmk-cstm-0196_01",
+    "characterCode": "ssmk",
+    "speaker": "清夏",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_ssmk-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_ssmk-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_ssmk-cstm-0196_02",
+    "characterCode": "ssmk",
+    "speaker": "清夏",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_ssmk-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_ssmk-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_ttmr-cstm-0196_01",
+    "characterCode": "ttmr",
+    "speaker": "手毬",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_ttmr-cstm-0196_01.acb",
+    "wav": "audio\\wav\\sud_vo_system_ttmr-cstm-0196_01.wav",
+    "ja": "",
+    "zh": ""
+  },
+  {
+    "voiceAssetId": "sud_vo_system_ttmr-cstm-0196_02",
+    "characterCode": "ttmr",
+    "speaker": "手毬",
+    "scenes": [
+      "costume"
+    ],
+    "acb": "audio\\acb\\sud_vo_system_ttmr-cstm-0196_02.acb",
+    "wav": "audio\\wav\\sud_vo_system_ttmr-cstm-0196_02.wav",
+    "ja": "",
+    "zh": ""
   }
 ]
